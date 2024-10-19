@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Clínica SePrice CE")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c2acb7c3096a55245329853548f553a6413552d3")]
 [assembly: System.Reflection.AssemblyProductAttribute("Clínica SePrice CE")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Clínica SePrice CE")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
