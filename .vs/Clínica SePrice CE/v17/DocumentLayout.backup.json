@@ -26,21 +26,8 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 0,
           "Children": [
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "frmPrincipal.cs",
-              "DocumentMoniker": "C:\\1_PROJECTS\\Cl\u00EDnica SePrice CE\\Cl\u00EDnica SePrice CE\\frmPrincipal.cs",
-              "RelativeDocumentMoniker": "Cl\u00EDnica SePrice CE\\frmPrincipal.cs",
-              "ToolTip": "C:\\1_PROJECTS\\Cl\u00EDnica SePrice CE\\Cl\u00EDnica SePrice CE\\frmPrincipal.cs",
-              "RelativeToolTip": "Cl\u00EDnica SePrice CE\\frmPrincipal.cs",
-              "ViewState": "AgIAAAkAAAAAAAAAAAAswBoAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-10-19T22:31:28.56Z",
-              "EditorCaption": ""
-            },
             {
               "$type": "Document",
               "DocumentIndex": 0,
@@ -55,6 +42,19 @@
             },
             {
               "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "frmPrincipal.cs",
+              "DocumentMoniker": "C:\\1_PROJECTS\\Cl\u00EDnica SePrice CE\\Cl\u00EDnica SePrice CE\\frmPrincipal.cs",
+              "RelativeDocumentMoniker": "Cl\u00EDnica SePrice CE\\frmPrincipal.cs",
+              "ToolTip": "C:\\1_PROJECTS\\Cl\u00EDnica SePrice CE\\Cl\u00EDnica SePrice CE\\frmPrincipal.cs",
+              "RelativeToolTip": "Cl\u00EDnica SePrice CE\\frmPrincipal.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAIAzwCQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-10-19T22:31:28.56Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 2,
               "Title": "frmLogin.cs [Dise\u00F1o]",
               "DocumentMoniker": "C:\\1_PROJECTS\\Cl\u00EDnica SePrice CE\\Cl\u00EDnica SePrice CE\\frmLogin.cs",
@@ -62,7 +62,8 @@
               "ToolTip": "C:\\1_PROJECTS\\Cl\u00EDnica SePrice CE\\Cl\u00EDnica SePrice CE\\frmLogin.cs [Dise\u00F1o]",
               "RelativeToolTip": "Cl\u00EDnica SePrice CE\\frmLogin.cs [Dise\u00F1o]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-10-19T22:17:09.918Z"
+              "WhenOpened": "2024-10-19T22:17:09.918Z",
+              "EditorCaption": " [Dise\u00F1o]"
             },
             {
               "$type": "Document",
@@ -74,7 +75,8 @@
               "RelativeToolTip": "Cl\u00EDnica SePrice CE\\frmLogin.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-10-19T22:16:14.594Z"
+              "WhenOpened": "2024-10-19T22:16:14.594Z",
+              "EditorCaption": ""
             }
           ]
         }
