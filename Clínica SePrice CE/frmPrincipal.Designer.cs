@@ -49,9 +49,41 @@
             tabPage4 = new TabPage();
             tabPage5 = new TabPage();
             lblTituloCancelarTurno = new Label();
+            dgvCancelarTurno = new DataGridView();
+            cId = new DataGridViewTextBoxColumn();
+            cFecha = new DataGridViewTextBoxColumn();
+            cHora = new DataGridViewTextBoxColumn();
+            cPaciente = new DataGridViewTextBoxColumn();
+            cProfesional = new DataGridViewTextBoxColumn();
+            cEstado = new DataGridViewTextBoxColumn();
+            cAcciones = new DataGridViewTextBoxColumn();
+            dataGridView1 = new DataGridView();
+            dataGridViewTextBoxColumn1 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn2 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn3 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn4 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn5 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn6 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn7 = new DataGridViewTextBoxColumn();
+            lblAcreditarTurno = new Label();
+            lblTituloBusqueda = new Label();
+            tbBuscarPorDocumento = new TextBox();
+            btnBuscar = new Button();
+            lblRegistrarPago = new Label();
+            lblModalidadPago = new Label();
+            lblMonto = new Label();
+            lblMetodoPago = new Label();
+            cbModalidadPago = new ComboBox();
+            comboBox5 = new ComboBox();
+            textBox1 = new TextBox();
+            btnRegistrarPago = new Button();
+            btnCancelar = new Button();
             tcMenuPrincipal.SuspendLayout();
             tabPage1.SuspendLayout();
             tabPage2.SuspendLayout();
+            tabPage3.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvCancelarTurno).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             SuspendLayout();
             // 
             // tcMenuPrincipal
@@ -64,7 +96,7 @@
             tcMenuPrincipal.Location = new Point(22, 12);
             tcMenuPrincipal.Name = "tcMenuPrincipal";
             tcMenuPrincipal.SelectedIndex = 0;
-            tcMenuPrincipal.Size = new Size(1129, 636);
+            tcMenuPrincipal.Size = new Size(1129, 739);
             tcMenuPrincipal.TabIndex = 16;
             // 
             // tabPage1
@@ -214,6 +246,7 @@
             // 
             // tabPage2
             // 
+            tabPage2.Controls.Add(dgvCancelarTurno);
             tabPage2.Controls.Add(lblTituloCancelarTurno);
             tabPage2.Location = new Point(4, 24);
             tabPage2.Name = "tabPage2";
@@ -225,10 +258,24 @@
             // 
             // tabPage3
             // 
+            tabPage3.Controls.Add(btnCancelar);
+            tabPage3.Controls.Add(btnRegistrarPago);
+            tabPage3.Controls.Add(textBox1);
+            tabPage3.Controls.Add(comboBox5);
+            tabPage3.Controls.Add(cbModalidadPago);
+            tabPage3.Controls.Add(lblMetodoPago);
+            tabPage3.Controls.Add(lblMonto);
+            tabPage3.Controls.Add(lblModalidadPago);
+            tabPage3.Controls.Add(lblRegistrarPago);
+            tabPage3.Controls.Add(btnBuscar);
+            tabPage3.Controls.Add(tbBuscarPorDocumento);
+            tabPage3.Controls.Add(lblTituloBusqueda);
+            tabPage3.Controls.Add(dataGridView1);
+            tabPage3.Controls.Add(lblAcreditarTurno);
             tabPage3.Location = new Point(4, 24);
             tabPage3.Name = "tabPage3";
             tabPage3.Padding = new Padding(3);
-            tabPage3.Size = new Size(1121, 608);
+            tabPage3.Size = new Size(1121, 711);
             tabPage3.TabIndex = 2;
             tabPage3.Text = "Acreditar Turno";
             tabPage3.UseVisualStyleBackColor = true;
@@ -256,18 +303,222 @@
             // 
             lblTituloCancelarTurno.AutoSize = true;
             lblTituloCancelarTurno.Font = new Font("Segoe UI", 21.75F, FontStyle.Bold, GraphicsUnit.Point);
-            lblTituloCancelarTurno.Location = new Point(3, 41);
+            lblTituloCancelarTurno.Location = new Point(6, 29);
             lblTituloCancelarTurno.Name = "lblTituloCancelarTurno";
             lblTituloCancelarTurno.Size = new Size(224, 40);
             lblTituloCancelarTurno.TabIndex = 1;
             lblTituloCancelarTurno.Text = "Cancelar Turno";
             lblTituloCancelarTurno.Click += label1_Click;
             // 
+            // dgvCancelarTurno
+            // 
+            dgvCancelarTurno.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvCancelarTurno.Columns.AddRange(new DataGridViewColumn[] { cId, cFecha, cHora, cPaciente, cProfesional, cEstado, cAcciones });
+            dgvCancelarTurno.Location = new Point(6, 93);
+            dgvCancelarTurno.Name = "dgvCancelarTurno";
+            dgvCancelarTurno.RowTemplate.Height = 25;
+            dgvCancelarTurno.Size = new Size(981, 462);
+            dgvCancelarTurno.TabIndex = 2;
+            // 
+            // cId
+            // 
+            cId.HeaderText = "ID";
+            cId.Name = "cId";
+            // 
+            // cFecha
+            // 
+            cFecha.HeaderText = "Fecha";
+            cFecha.Name = "cFecha";
+            // 
+            // cHora
+            // 
+            cHora.HeaderText = "Hora";
+            cHora.Name = "cHora";
+            // 
+            // cPaciente
+            // 
+            cPaciente.HeaderText = "Paciente";
+            cPaciente.Name = "cPaciente";
+            // 
+            // cProfesional
+            // 
+            cProfesional.HeaderText = "Profesional";
+            cProfesional.Name = "cProfesional";
+            // 
+            // cEstado
+            // 
+            cEstado.HeaderText = "Estado";
+            cEstado.Name = "cEstado";
+            // 
+            // cAcciones
+            // 
+            cAcciones.HeaderText = "Accciones";
+            cAcciones.Name = "cAcciones";
+            // 
+            // dataGridView1
+            // 
+            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridView1.Columns.AddRange(new DataGridViewColumn[] { dataGridViewTextBoxColumn1, dataGridViewTextBoxColumn2, dataGridViewTextBoxColumn3, dataGridViewTextBoxColumn4, dataGridViewTextBoxColumn5, dataGridViewTextBoxColumn6, dataGridViewTextBoxColumn7 });
+            dataGridView1.Location = new Point(29, 150);
+            dataGridView1.Name = "dataGridView1";
+            dataGridView1.RowTemplate.Height = 25;
+            dataGridView1.Size = new Size(981, 280);
+            dataGridView1.TabIndex = 4;
+            // 
+            // dataGridViewTextBoxColumn1
+            // 
+            dataGridViewTextBoxColumn1.HeaderText = "ID";
+            dataGridViewTextBoxColumn1.Name = "dataGridViewTextBoxColumn1";
+            // 
+            // dataGridViewTextBoxColumn2
+            // 
+            dataGridViewTextBoxColumn2.HeaderText = "Fecha";
+            dataGridViewTextBoxColumn2.Name = "dataGridViewTextBoxColumn2";
+            // 
+            // dataGridViewTextBoxColumn3
+            // 
+            dataGridViewTextBoxColumn3.HeaderText = "Hora";
+            dataGridViewTextBoxColumn3.Name = "dataGridViewTextBoxColumn3";
+            // 
+            // dataGridViewTextBoxColumn4
+            // 
+            dataGridViewTextBoxColumn4.HeaderText = "Paciente";
+            dataGridViewTextBoxColumn4.Name = "dataGridViewTextBoxColumn4";
+            // 
+            // dataGridViewTextBoxColumn5
+            // 
+            dataGridViewTextBoxColumn5.HeaderText = "Profesional";
+            dataGridViewTextBoxColumn5.Name = "dataGridViewTextBoxColumn5";
+            // 
+            // dataGridViewTextBoxColumn6
+            // 
+            dataGridViewTextBoxColumn6.HeaderText = "Estado";
+            dataGridViewTextBoxColumn6.Name = "dataGridViewTextBoxColumn6";
+            // 
+            // dataGridViewTextBoxColumn7
+            // 
+            dataGridViewTextBoxColumn7.HeaderText = "Accciones";
+            dataGridViewTextBoxColumn7.Name = "dataGridViewTextBoxColumn7";
+            // 
+            // lblAcreditarTurno
+            // 
+            lblAcreditarTurno.AutoSize = true;
+            lblAcreditarTurno.Font = new Font("Segoe UI", 21.75F, FontStyle.Bold, GraphicsUnit.Point);
+            lblAcreditarTurno.Location = new Point(29, 3);
+            lblAcreditarTurno.Name = "lblAcreditarTurno";
+            lblAcreditarTurno.Size = new Size(233, 40);
+            lblAcreditarTurno.TabIndex = 3;
+            lblAcreditarTurno.Text = "Acreditar Turno";
+            // 
+            // lblTituloBusqueda
+            // 
+            lblTituloBusqueda.AutoSize = true;
+            lblTituloBusqueda.Location = new Point(29, 44);
+            lblTituloBusqueda.Name = "lblTituloBusqueda";
+            lblTituloBusqueda.Size = new Size(198, 15);
+            lblTituloBusqueda.TabIndex = 5;
+            lblTituloBusqueda.Text = "Buscar por Documento de Identidad";
+            // 
+            // tbBuscarPorDocumento
+            // 
+            tbBuscarPorDocumento.Location = new Point(29, 62);
+            tbBuscarPorDocumento.Name = "tbBuscarPorDocumento";
+            tbBuscarPorDocumento.Size = new Size(228, 23);
+            tbBuscarPorDocumento.TabIndex = 6;
+            tbBuscarPorDocumento.TextChanged += textBox1_TextChanged;
+            // 
+            // btnBuscar
+            // 
+            btnBuscar.Location = new Point(29, 104);
+            btnBuscar.Name = "btnBuscar";
+            btnBuscar.Size = new Size(75, 23);
+            btnBuscar.TabIndex = 7;
+            btnBuscar.Text = "Buscar";
+            btnBuscar.UseVisualStyleBackColor = true;
+            // 
+            // lblRegistrarPago
+            // 
+            lblRegistrarPago.AutoSize = true;
+            lblRegistrarPago.Font = new Font("Segoe UI", 15.75F, FontStyle.Bold, GraphicsUnit.Point);
+            lblRegistrarPago.Location = new Point(33, 447);
+            lblRegistrarPago.Name = "lblRegistrarPago";
+            lblRegistrarPago.Size = new Size(155, 30);
+            lblRegistrarPago.TabIndex = 8;
+            lblRegistrarPago.Text = "Registrar Pago";
+            // 
+            // lblModalidadPago
+            // 
+            lblModalidadPago.AutoSize = true;
+            lblModalidadPago.Location = new Point(33, 492);
+            lblModalidadPago.Name = "lblModalidadPago";
+            lblModalidadPago.Size = new Size(110, 15);
+            lblModalidadPago.TabIndex = 9;
+            lblModalidadPago.Text = "Modalidad de Pago";
+            // 
+            // lblMonto
+            // 
+            lblMonto.AutoSize = true;
+            lblMonto.Location = new Point(34, 559);
+            lblMonto.Name = "lblMonto";
+            lblMonto.Size = new Size(43, 15);
+            lblMonto.TabIndex = 11;
+            lblMonto.Text = "Monto";
+            // 
+            // lblMetodoPago
+            // 
+            lblMetodoPago.AutoSize = true;
+            lblMetodoPago.Location = new Point(34, 622);
+            lblMetodoPago.Name = "lblMetodoPago";
+            lblMetodoPago.Size = new Size(95, 15);
+            lblMetodoPago.TabIndex = 13;
+            lblMetodoPago.Text = "Metodo de Pago";
+            // 
+            // cbModalidadPago
+            // 
+            cbModalidadPago.FormattingEnabled = true;
+            cbModalidadPago.Location = new Point(37, 518);
+            cbModalidadPago.Name = "cbModalidadPago";
+            cbModalidadPago.Size = new Size(194, 23);
+            cbModalidadPago.TabIndex = 14;
+            // 
+            // comboBox5
+            // 
+            comboBox5.FormattingEnabled = true;
+            comboBox5.Location = new Point(33, 649);
+            comboBox5.Name = "comboBox5";
+            comboBox5.Size = new Size(194, 23);
+            comboBox5.TabIndex = 16;
+            // 
+            // textBox1
+            // 
+            textBox1.Location = new Point(33, 587);
+            textBox1.Name = "textBox1";
+            textBox1.Size = new Size(206, 23);
+            textBox1.TabIndex = 17;
+            // 
+            // btnRegistrarPago
+            // 
+            btnRegistrarPago.Location = new Point(33, 682);
+            btnRegistrarPago.Name = "btnRegistrarPago";
+            btnRegistrarPago.Size = new Size(75, 23);
+            btnRegistrarPago.TabIndex = 18;
+            btnRegistrarPago.Text = "Registrar Pago y Acreditar";
+            btnRegistrarPago.UseVisualStyleBackColor = true;
+            // 
+            // btnCancelar
+            // 
+            btnCancelar.Location = new Point(152, 682);
+            btnCancelar.Name = "btnCancelar";
+            btnCancelar.Size = new Size(75, 23);
+            btnCancelar.TabIndex = 19;
+            btnCancelar.Text = "Cancelar";
+            btnCancelar.UseVisualStyleBackColor = true;
+            // 
             // frmPrincipal
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1154, 655);
+            ClientSize = new Size(1154, 763);
             Controls.Add(tcMenuPrincipal);
             Name = "frmPrincipal";
             Text = "frmPrincipal";
@@ -277,6 +528,10 @@
             tabPage1.PerformLayout();
             tabPage2.ResumeLayout(false);
             tabPage2.PerformLayout();
+            tabPage3.ResumeLayout(false);
+            tabPage3.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvCancelarTurno).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
             ResumeLayout(false);
         }
 
@@ -302,5 +557,34 @@
         private ComboBox cbHora;
         private DateTimePicker dtpFecha;
         private Label lblTituloCancelarTurno;
+        private DataGridView dgvCancelarTurno;
+        private DataGridViewTextBoxColumn cId;
+        private DataGridViewTextBoxColumn cFecha;
+        private DataGridViewTextBoxColumn cHora;
+        private DataGridViewTextBoxColumn cPaciente;
+        private DataGridViewTextBoxColumn cProfesional;
+        private DataGridViewTextBoxColumn cEstado;
+        private DataGridViewTextBoxColumn cAcciones;
+        private TextBox tbBuscarPorDocumento;
+        private Label lblTituloBusqueda;
+        private DataGridView dataGridView1;
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn1;
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn2;
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn3;
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn4;
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn5;
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn6;
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn7;
+        private Label lblAcreditarTurno;
+        private Label lblModalidadPago;
+        private Label lblRegistrarPago;
+        private Button btnBuscar;
+        private TextBox textBox1;
+        private ComboBox comboBox5;
+        private ComboBox cbModalidadPago;
+        private Label lblMetodoPago;
+        private Label lblMonto;
+        private Button btnCancelar;
+        private Button btnRegistrarPago;
     }
 }

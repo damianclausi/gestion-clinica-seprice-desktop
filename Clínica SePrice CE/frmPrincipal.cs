@@ -31,5 +31,10 @@ namespace Clínica_SePrice_CE
         {
 
         }
+
+        private void textBox1_TextChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }
