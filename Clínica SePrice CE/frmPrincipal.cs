@@ -36,5 +36,15 @@ namespace Clínica_SePrice_CE
         {
 
         }
+
+        private void lblBuscarPacienteDetalle_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void dataGridView4_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
     }
 }
