@@ -727,8 +727,7 @@
             label1.Name = "label1";
             label1.Size = new Size(362, 30);
             label1.TabIndex = 7;
-            label1.Text = "CORREGIR DE ACUERDO A PAGINA";
-            label1.Click += this.label1_Click_1;
+            label1.Text = "CORREGIR DE ACUERDO A PAGINA";            
             // 
             // btnLiquidaciones
             // 

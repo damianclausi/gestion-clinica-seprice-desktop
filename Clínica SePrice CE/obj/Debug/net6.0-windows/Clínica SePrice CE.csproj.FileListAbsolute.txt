@@ -16,3 +16,4 @@ C:\1_PROJECTS\Clínica SePrice CE\Clínica SePrice CE\obj\Debug\net6.0-windows\r
 C:\1_PROJECTS\Clínica SePrice CE\Clínica SePrice CE\obj\Debug\net6.0-windows\Clínica SePrice CE.pdb
 C:\1_PROJECTS\Clínica SePrice CE\Clínica SePrice CE\obj\Debug\net6.0-windows\Clínica SePrice CE.genruntimeconfig.cache
 C:\1_PROJECTS\Clínica SePrice CE\Clínica SePrice CE\obj\Debug\net6.0-windows\ref\Clínica SePrice CE.dll
+C:\1_PROJECTS\Clínica SePrice CE\Clínica SePrice CE\obj\Debug\net6.0-windows\Clínica SePrice CE.sourcelink.json
