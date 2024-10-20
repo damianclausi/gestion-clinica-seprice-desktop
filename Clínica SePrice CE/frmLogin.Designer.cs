@@ -73,7 +73,7 @@
             btnIngresar.Name = "btnIngresar";
             btnIngresar.Size = new Size(75, 23);
             btnIngresar.TabIndex = 10;
-            btnIngresar.Text = "Ingresar";
+            btnIngresar.Text = "eNTRAR";
             btnIngresar.UseVisualStyleBackColor = true;
             // 
             // txtPass
@@ -82,7 +82,8 @@
             txtPass.Name = "txtPass";
             txtPass.Size = new Size(137, 23);
             txtPass.TabIndex = 9;
-            txtPass.Text = "CONTRASEÑA";
+            txtPass.Text = "PASSWORD";
+            txtPass.TextChanged += txtPass_TextChanged;
             // 
             // txtUsuario
             // 
