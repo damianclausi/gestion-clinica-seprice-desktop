@@ -12,10 +12,18 @@ namespace Clínica_SePrice_CE
 {
     public partial class frmPrincipal : Form
     {
+
+        internal string? rol;
+        internal string? usuario;
+
         public frmPrincipal()
         {
             InitializeComponent();
         }
+
+        
+
+
 
         private void frmPrincipal_Load(object sender, EventArgs e)
         {
