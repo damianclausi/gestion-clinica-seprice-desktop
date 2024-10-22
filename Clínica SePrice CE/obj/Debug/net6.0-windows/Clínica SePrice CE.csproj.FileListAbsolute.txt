@@ -17,3 +17,22 @@ C:\1_PROJECTS\Clínica SePrice CE\Clínica SePrice CE\obj\Debug\net6.0-windows\C
 C:\1_PROJECTS\Clínica SePrice CE\Clínica SePrice CE\obj\Debug\net6.0-windows\Clínica SePrice CE.genruntimeconfig.cache
 C:\1_PROJECTS\Clínica SePrice CE\Clínica SePrice CE\obj\Debug\net6.0-windows\ref\Clínica SePrice CE.dll
 C:\1_PROJECTS\Clínica SePrice CE\Clínica SePrice CE\obj\Debug\net6.0-windows\Clínica SePrice CE.sourcelink.json
+C:\1_PROJECTS\Clinica-SePrice-CE\Clínica SePrice CE\bin\Debug\net6.0-windows\Clínica SePrice CE.exe
+C:\1_PROJECTS\Clinica-SePrice-CE\Clínica SePrice CE\bin\Debug\net6.0-windows\Clínica SePrice CE.deps.json
+C:\1_PROJECTS\Clinica-SePrice-CE\Clínica SePrice CE\bin\Debug\net6.0-windows\Clínica SePrice CE.runtimeconfig.json
+C:\1_PROJECTS\Clinica-SePrice-CE\Clínica SePrice CE\bin\Debug\net6.0-windows\Clínica SePrice CE.dll
+C:\1_PROJECTS\Clinica-SePrice-CE\Clínica SePrice CE\bin\Debug\net6.0-windows\Clínica SePrice CE.pdb
+C:\1_PROJECTS\Clinica-SePrice-CE\Clínica SePrice CE\obj\Debug\net6.0-windows\Clínica_SePrice_CE.frmLogin.resources
+C:\1_PROJECTS\Clinica-SePrice-CE\Clínica SePrice CE\obj\Debug\net6.0-windows\Clínica_SePrice_CE.frmPrincipal.resources
+C:\1_PROJECTS\Clinica-SePrice-CE\Clínica SePrice CE\obj\Debug\net6.0-windows\Clínica_SePrice_CE.Properties.Resources.resources
+C:\1_PROJECTS\Clinica-SePrice-CE\Clínica SePrice CE\obj\Debug\net6.0-windows\Clínica SePrice CE.csproj.GenerateResource.cache
+C:\1_PROJECTS\Clinica-SePrice-CE\Clínica SePrice CE\obj\Debug\net6.0-windows\Clínica SePrice CE.GeneratedMSBuildEditorConfig.editorconfig
+C:\1_PROJECTS\Clinica-SePrice-CE\Clínica SePrice CE\obj\Debug\net6.0-windows\Clínica SePrice CE.AssemblyInfoInputs.cache
+C:\1_PROJECTS\Clinica-SePrice-CE\Clínica SePrice CE\obj\Debug\net6.0-windows\Clínica SePrice CE.AssemblyInfo.cs
+C:\1_PROJECTS\Clinica-SePrice-CE\Clínica SePrice CE\obj\Debug\net6.0-windows\Clínica SePrice CE.csproj.CoreCompileInputs.cache
+C:\1_PROJECTS\Clinica-SePrice-CE\Clínica SePrice CE\obj\Debug\net6.0-windows\Clínica SePrice CE.sourcelink.json
+C:\1_PROJECTS\Clinica-SePrice-CE\Clínica SePrice CE\obj\Debug\net6.0-windows\Clínica SePrice CE.dll
+C:\1_PROJECTS\Clinica-SePrice-CE\Clínica SePrice CE\obj\Debug\net6.0-windows\refint\Clínica SePrice CE.dll
+C:\1_PROJECTS\Clinica-SePrice-CE\Clínica SePrice CE\obj\Debug\net6.0-windows\Clínica SePrice CE.pdb
+C:\1_PROJECTS\Clinica-SePrice-CE\Clínica SePrice CE\obj\Debug\net6.0-windows\Clínica SePrice CE.genruntimeconfig.cache
+C:\1_PROJECTS\Clinica-SePrice-CE\Clínica SePrice CE\obj\Debug\net6.0-windows\ref\Clínica SePrice CE.dll

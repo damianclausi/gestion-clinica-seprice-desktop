@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\1_PROJECTS\\Clínica SePrice CE\\Clínica SePrice CE\\Clínica SePrice CE.csproj": {}
+    "C:\\1_PROJECTS\\Clinica-SePrice-CE\\Clínica SePrice CE\\Clínica SePrice CE.csproj": {}
   },
   "projects": {
-    "C:\\1_PROJECTS\\Clínica SePrice CE\\Clínica SePrice CE\\Clínica SePrice CE.csproj": {
+    "C:\\1_PROJECTS\\Clinica-SePrice-CE\\Clínica SePrice CE\\Clínica SePrice CE.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\1_PROJECTS\\Clínica SePrice CE\\Clínica SePrice CE\\Clínica SePrice CE.csproj",
+        "projectUniqueName": "C:\\1_PROJECTS\\Clinica-SePrice-CE\\Clínica SePrice CE\\Clínica SePrice CE.csproj",
         "projectName": "Clínica SePrice CE",
-        "projectPath": "C:\\1_PROJECTS\\Clínica SePrice CE\\Clínica SePrice CE\\Clínica SePrice CE.csproj",
+        "projectPath": "C:\\1_PROJECTS\\Clinica-SePrice-CE\\Clínica SePrice CE\\Clínica SePrice CE.csproj",
         "packagesPath": "C:\\Users\\damia_drtqtiw\\.nuget\\packages\\",
-        "outputPath": "C:\\1_PROJECTS\\Clínica SePrice CE\\Clínica SePrice CE\\obj\\",
+        "outputPath": "C:\\1_PROJECTS\\Clinica-SePrice-CE\\Clínica SePrice CE\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\damia_drtqtiw\\AppData\\Roaming\\NuGet\\NuGet.Config",
@@ -44,6 +44,12 @@
       "frameworks": {
         "net6.0-windows7.0": {
           "targetAlias": "net6.0-windows",
+          "dependencies": {
+            "MySql.Data": {
+              "target": "Package",
+              "version": "[9.1.0, )"
+            }
+          },
           "imports": [
             "net461",
             "net462",
