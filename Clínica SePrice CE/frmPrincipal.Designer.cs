@@ -77,25 +77,26 @@
             dataGridViewTextBoxColumn7 = new DataGridViewTextBoxColumn();
             lblAcreditarTurno = new Label();
             tabPage4 = new TabPage();
-            tabPage5 = new TabPage();
-            lblAtencionMedica = new Label();
-            lblPacientes = new Label();
-            dataGridView2 = new DataGridView();
-            dataGridViewTextBoxColumn8 = new DataGridViewTextBoxColumn();
-            dataGridViewTextBoxColumn9 = new DataGridViewTextBoxColumn();
-            dataGridViewTextBoxColumn10 = new DataGridViewTextBoxColumn();
-            dataGridViewTextBoxColumn12 = new DataGridViewTextBoxColumn();
-            dataGridViewTextBoxColumn14 = new DataGridViewTextBoxColumn();
-            lblBuscarPaciente = new Label();
-            lblBuscarPacienteDetalle = new Label();
-            txtNombre = new TextBox();
-            btnBuscarPaciente = new Button();
             dataGridView3 = new DataGridView();
             dataGridViewTextBoxColumn11 = new DataGridViewTextBoxColumn();
             dataGridViewTextBoxColumn13 = new DataGridViewTextBoxColumn();
             dataGridViewTextBoxColumn15 = new DataGridViewTextBoxColumn();
             dataGridViewTextBoxColumn16 = new DataGridViewTextBoxColumn();
             dataGridViewTextBoxColumn17 = new DataGridViewTextBoxColumn();
+            btnBuscarPaciente = new Button();
+            txtNombre = new TextBox();
+            lblBuscarPacienteDetalle = new Label();
+            lblBuscarPaciente = new Label();
+            dataGridView2 = new DataGridView();
+            dataGridViewTextBoxColumn8 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn9 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn10 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn12 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn14 = new DataGridViewTextBoxColumn();
+            lblPacientes = new Label();
+            lblAtencionMedica = new Label();
+            tabPage5 = new TabPage();
+            btnLiquidaciones = new Button();
             dataGridView4 = new DataGridView();
             dataGridViewTextBoxColumn18 = new DataGridViewTextBoxColumn();
             dataGridViewTextBoxColumn19 = new DataGridViewTextBoxColumn();
@@ -103,7 +104,6 @@
             dataGridViewTextBoxColumn21 = new DataGridViewTextBoxColumn();
             dataGridViewTextBoxColumn22 = new DataGridViewTextBoxColumn();
             label1 = new Label();
-            btnLiquidaciones = new Button();
             tcMenuPrincipal.SuspendLayout();
             tabPage1.SuspendLayout();
             tabPage2.SuspendLayout();
@@ -111,9 +111,9 @@
             tabPage3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             tabPage4.SuspendLayout();
-            tabPage5.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridView2).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dataGridView3).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dataGridView2).BeginInit();
+            tabPage5.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView4).BeginInit();
             SuspendLayout();
             // 
@@ -544,37 +544,77 @@
             tabPage4.Text = "Atencion Medica";
             tabPage4.UseVisualStyleBackColor = true;
             // 
-            // tabPage5
+            // dataGridView3
             // 
-            tabPage5.Controls.Add(btnLiquidaciones);
-            tabPage5.Controls.Add(dataGridView4);
-            tabPage5.Controls.Add(label1);
-            tabPage5.Location = new Point(4, 24);
-            tabPage5.Name = "tabPage5";
-            tabPage5.Size = new Size(1121, 831);
-            tabPage5.TabIndex = 4;
-            tabPage5.Text = "Liquidaciones";
-            tabPage5.UseVisualStyleBackColor = true;
+            dataGridView3.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridView3.Columns.AddRange(new DataGridViewColumn[] { dataGridViewTextBoxColumn11, dataGridViewTextBoxColumn13, dataGridViewTextBoxColumn15, dataGridViewTextBoxColumn16, dataGridViewTextBoxColumn17 });
+            dataGridView3.Location = new Point(35, 559);
+            dataGridView3.Name = "dataGridView3";
+            dataGridView3.RowTemplate.Height = 25;
+            dataGridView3.Size = new Size(981, 246);
+            dataGridView3.TabIndex = 11;
             // 
-            // lblAtencionMedica
+            // dataGridViewTextBoxColumn11
             // 
-            lblAtencionMedica.AutoSize = true;
-            lblAtencionMedica.Font = new Font("Segoe UI", 21.75F, FontStyle.Bold, GraphicsUnit.Point);
-            lblAtencionMedica.Location = new Point(35, 22);
-            lblAtencionMedica.Name = "lblAtencionMedica";
-            lblAtencionMedica.Size = new Size(247, 40);
-            lblAtencionMedica.TabIndex = 4;
-            lblAtencionMedica.Text = "Atencion Medica";
+            dataGridViewTextBoxColumn11.HeaderText = "ID";
+            dataGridViewTextBoxColumn11.Name = "dataGridViewTextBoxColumn11";
             // 
-            // lblPacientes
+            // dataGridViewTextBoxColumn13
             // 
-            lblPacientes.AutoSize = true;
-            lblPacientes.Font = new Font("Segoe UI", 15.75F, FontStyle.Bold, GraphicsUnit.Point);
-            lblPacientes.Location = new Point(35, 88);
-            lblPacientes.Name = "lblPacientes";
-            lblPacientes.Size = new Size(276, 30);
-            lblPacientes.TabIndex = 5;
-            lblPacientes.Text = "Pacientes en sala de espera";
+            dataGridViewTextBoxColumn13.HeaderText = "Hora Acreditacion";
+            dataGridViewTextBoxColumn13.Name = "dataGridViewTextBoxColumn13";
+            // 
+            // dataGridViewTextBoxColumn15
+            // 
+            dataGridViewTextBoxColumn15.HeaderText = "Paciente";
+            dataGridViewTextBoxColumn15.Name = "dataGridViewTextBoxColumn15";
+            // 
+            // dataGridViewTextBoxColumn16
+            // 
+            dataGridViewTextBoxColumn16.HeaderText = "Obra Social";
+            dataGridViewTextBoxColumn16.Name = "dataGridViewTextBoxColumn16";
+            // 
+            // dataGridViewTextBoxColumn17
+            // 
+            dataGridViewTextBoxColumn17.HeaderText = "Accciones";
+            dataGridViewTextBoxColumn17.Name = "dataGridViewTextBoxColumn17";
+            // 
+            // btnBuscarPaciente
+            // 
+            btnBuscarPaciente.Location = new Point(35, 559);
+            btnBuscarPaciente.Name = "btnBuscarPaciente";
+            btnBuscarPaciente.Size = new Size(75, 23);
+            btnBuscarPaciente.TabIndex = 10;
+            btnBuscarPaciente.Text = "Buscar";
+            btnBuscarPaciente.UseVisualStyleBackColor = true;
+            // 
+            // txtNombre
+            // 
+            txtNombre.Location = new Point(35, 530);
+            txtNombre.Name = "txtNombre";
+            txtNombre.Size = new Size(100, 23);
+            txtNombre.TabIndex = 9;
+            // 
+            // lblBuscarPacienteDetalle
+            // 
+            lblBuscarPacienteDetalle.AutoSize = true;
+            lblBuscarPacienteDetalle.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            lblBuscarPacienteDetalle.Location = new Point(35, 506);
+            lblBuscarPacienteDetalle.Name = "lblBuscarPacienteDetalle";
+            lblBuscarPacienteDetalle.Size = new Size(174, 21);
+            lblBuscarPacienteDetalle.TabIndex = 8;
+            lblBuscarPacienteDetalle.Text = "CORREGIR GRID VIEW";
+            lblBuscarPacienteDetalle.Click += lblBuscarPacienteDetalle_Click;
+            // 
+            // lblBuscarPaciente
+            // 
+            lblBuscarPaciente.AutoSize = true;
+            lblBuscarPaciente.Font = new Font("Segoe UI", 15.75F, FontStyle.Bold, GraphicsUnit.Point);
+            lblBuscarPaciente.Location = new Point(35, 460);
+            lblBuscarPaciente.Name = "lblBuscarPaciente";
+            lblBuscarPaciente.Size = new Size(165, 30);
+            lblBuscarPaciente.TabIndex = 7;
+            lblBuscarPaciente.Text = "Buscar Paciente";
             // 
             // dataGridView2
             // 
@@ -611,77 +651,46 @@
             dataGridViewTextBoxColumn14.HeaderText = "Accciones";
             dataGridViewTextBoxColumn14.Name = "dataGridViewTextBoxColumn14";
             // 
-            // lblBuscarPaciente
+            // lblPacientes
             // 
-            lblBuscarPaciente.AutoSize = true;
-            lblBuscarPaciente.Font = new Font("Segoe UI", 15.75F, FontStyle.Bold, GraphicsUnit.Point);
-            lblBuscarPaciente.Location = new Point(35, 460);
-            lblBuscarPaciente.Name = "lblBuscarPaciente";
-            lblBuscarPaciente.Size = new Size(165, 30);
-            lblBuscarPaciente.TabIndex = 7;
-            lblBuscarPaciente.Text = "Buscar Paciente";
+            lblPacientes.AutoSize = true;
+            lblPacientes.Font = new Font("Segoe UI", 15.75F, FontStyle.Bold, GraphicsUnit.Point);
+            lblPacientes.Location = new Point(35, 88);
+            lblPacientes.Name = "lblPacientes";
+            lblPacientes.Size = new Size(276, 30);
+            lblPacientes.TabIndex = 5;
+            lblPacientes.Text = "Pacientes en sala de espera";
             // 
-            // lblBuscarPacienteDetalle
+            // lblAtencionMedica
             // 
-            lblBuscarPacienteDetalle.AutoSize = true;
-            lblBuscarPacienteDetalle.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point);
-            lblBuscarPacienteDetalle.Location = new Point(35, 506);
-            lblBuscarPacienteDetalle.Name = "lblBuscarPacienteDetalle";
-            lblBuscarPacienteDetalle.Size = new Size(174, 21);
-            lblBuscarPacienteDetalle.TabIndex = 8;
-            lblBuscarPacienteDetalle.Text = "CORREGIR GRID VIEW";
-            lblBuscarPacienteDetalle.Click += lblBuscarPacienteDetalle_Click;
+            lblAtencionMedica.AutoSize = true;
+            lblAtencionMedica.Font = new Font("Segoe UI", 21.75F, FontStyle.Bold, GraphicsUnit.Point);
+            lblAtencionMedica.Location = new Point(35, 22);
+            lblAtencionMedica.Name = "lblAtencionMedica";
+            lblAtencionMedica.Size = new Size(247, 40);
+            lblAtencionMedica.TabIndex = 4;
+            lblAtencionMedica.Text = "Atencion Medica";
             // 
-            // txtNombre
+            // tabPage5
             // 
-            txtNombre.Location = new Point(35, 530);
-            txtNombre.Name = "txtNombre";
-            txtNombre.Size = new Size(100, 23);
-            txtNombre.TabIndex = 9;
+            tabPage5.Controls.Add(btnLiquidaciones);
+            tabPage5.Controls.Add(dataGridView4);
+            tabPage5.Controls.Add(label1);
+            tabPage5.Location = new Point(4, 24);
+            tabPage5.Name = "tabPage5";
+            tabPage5.Size = new Size(1121, 831);
+            tabPage5.TabIndex = 4;
+            tabPage5.Text = "Liquidaciones";
+            tabPage5.UseVisualStyleBackColor = true;
             // 
-            // btnBuscarPaciente
+            // btnLiquidaciones
             // 
-            btnBuscarPaciente.Location = new Point(35, 559);
-            btnBuscarPaciente.Name = "btnBuscarPaciente";
-            btnBuscarPaciente.Size = new Size(75, 23);
-            btnBuscarPaciente.TabIndex = 10;
-            btnBuscarPaciente.Text = "Buscar";
-            btnBuscarPaciente.UseVisualStyleBackColor = true;
-            // 
-            // dataGridView3
-            // 
-            dataGridView3.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView3.Columns.AddRange(new DataGridViewColumn[] { dataGridViewTextBoxColumn11, dataGridViewTextBoxColumn13, dataGridViewTextBoxColumn15, dataGridViewTextBoxColumn16, dataGridViewTextBoxColumn17 });
-            dataGridView3.Location = new Point(35, 559);
-            dataGridView3.Name = "dataGridView3";
-            dataGridView3.RowTemplate.Height = 25;
-            dataGridView3.Size = new Size(981, 246);
-            dataGridView3.TabIndex = 11;
-            // 
-            // dataGridViewTextBoxColumn11
-            // 
-            dataGridViewTextBoxColumn11.HeaderText = "ID";
-            dataGridViewTextBoxColumn11.Name = "dataGridViewTextBoxColumn11";
-            // 
-            // dataGridViewTextBoxColumn13
-            // 
-            dataGridViewTextBoxColumn13.HeaderText = "Hora Acreditacion";
-            dataGridViewTextBoxColumn13.Name = "dataGridViewTextBoxColumn13";
-            // 
-            // dataGridViewTextBoxColumn15
-            // 
-            dataGridViewTextBoxColumn15.HeaderText = "Paciente";
-            dataGridViewTextBoxColumn15.Name = "dataGridViewTextBoxColumn15";
-            // 
-            // dataGridViewTextBoxColumn16
-            // 
-            dataGridViewTextBoxColumn16.HeaderText = "Obra Social";
-            dataGridViewTextBoxColumn16.Name = "dataGridViewTextBoxColumn16";
-            // 
-            // dataGridViewTextBoxColumn17
-            // 
-            dataGridViewTextBoxColumn17.HeaderText = "Accciones";
-            dataGridViewTextBoxColumn17.Name = "dataGridViewTextBoxColumn17";
+            btnLiquidaciones.Location = new Point(20, 391);
+            btnLiquidaciones.Name = "btnLiquidaciones";
+            btnLiquidaciones.Size = new Size(163, 54);
+            btnLiquidaciones.TabIndex = 9;
+            btnLiquidaciones.Text = "Generar Liquidaciones";
+            btnLiquidaciones.UseVisualStyleBackColor = true;
             // 
             // dataGridView4
             // 
@@ -727,16 +736,7 @@
             label1.Name = "label1";
             label1.Size = new Size(362, 30);
             label1.TabIndex = 7;
-            label1.Text = "CORREGIR DE ACUERDO A PAGINA";            
-            // 
-            // btnLiquidaciones
-            // 
-            btnLiquidaciones.Location = new Point(20, 391);
-            btnLiquidaciones.Name = "btnLiquidaciones";
-            btnLiquidaciones.Size = new Size(163, 54);
-            btnLiquidaciones.TabIndex = 9;
-            btnLiquidaciones.Text = "Generar Liquidaciones";
-            btnLiquidaciones.UseVisualStyleBackColor = true;
+            label1.Text = "CORREGIR DE ACUERDO A PAGINA";
             // 
             // frmPrincipal
             // 
@@ -745,7 +745,7 @@
             ClientSize = new Size(1154, 962);
             Controls.Add(tcMenuPrincipal);
             Name = "frmPrincipal";
-            Text = "frmPrincipal";
+            Text = "Clinica SePrice - Consultorios Externos";
             Load += frmPrincipal_Load;
             tcMenuPrincipal.ResumeLayout(false);
             tabPage1.ResumeLayout(false);
@@ -758,10 +758,10 @@
             ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
             tabPage4.ResumeLayout(false);
             tabPage4.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)dataGridView3).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dataGridView2).EndInit();
             tabPage5.ResumeLayout(false);
             tabPage5.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridView2).EndInit();
-            ((System.ComponentModel.ISupportInitialize)dataGridView3).EndInit();
             ((System.ComponentModel.ISupportInitialize)dataGridView4).EndInit();
             ResumeLayout(false);
         }

@@ -75,6 +75,7 @@
             btnIngresar.TabIndex = 10;
             btnIngresar.Text = "Ingresar";
             btnIngresar.UseVisualStyleBackColor = true;
+            btnIngresar.Click += btnIngresar_Click;
             // 
             // txtPass
             // 
@@ -104,8 +105,8 @@
             Controls.Add(txtPass);
             Controls.Add(txtUsuario);
             Name = "frmLogin";
-            Text = "Login";
-            Load += Form1_Load;
+            Text = "Login";            
+            Text = "Login";            
             ((System.ComponentModel.ISupportInitialize)picLogin).EndInit();
             ResumeLayout(false);
             PerformLayout();
