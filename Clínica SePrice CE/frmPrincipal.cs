@@ -1,58 +1,303 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
+using MySql.Data.MySqlClient;
+using Clínica_SePrice_CE.Datos; // Ajusta el namespace si es necesario
 
 namespace Clínica_SePrice_CE
 {
     public partial class frmPrincipal : Form
     {
-
         internal string? rol;
         internal string? usuario;
 
         public frmPrincipal()
         {
             InitializeComponent();
+            // No es necesario asociar el evento Load aquí si ya está asociado en el Diseñador
+            // this.Load += frmPrincipal_Load;
         }
-
-        
-
-
 
         private void frmPrincipal_Load(object sender, EventArgs e)
         {
+            LoadPacientes();
+            LoadEspecialidades();
+            LoadMetodosReserva();
+            ConfigureDateTimePicker();
 
+            // Asociar eventos
+            cbEspecialidad.SelectedIndexChanged += cbEspecialidad_SelectedIndexChanged;
+            cbProfesional.SelectedIndexChanged += cbProfesional_SelectedIndexChanged;
+            dtpFecha.ValueChanged += dtpFecha_ValueChanged;
+
+            // Si ya asociaste el evento Click en el Diseñador, no es necesario asociarlo aquí
+            // btnAgendarTurno.Click += btnAgendarTurno_Click;
         }
 
-        private void tabPage1_Click(object sender, EventArgs e)
+        // Método para cargar pacientes en cbPaciente
+        private void LoadPacientes()
         {
+            using (MySqlConnection conn = Conexion.GetInstancia().CrearConexion())
+            {
+                string query = "SELECT idPaciente, CONCAT(nombre, ' ', apellido) AS NombreCompleto FROM pacientes";
+                MySqlCommand cmd = new MySqlCommand(query, conn);
 
+                try
+                {
+                    conn.Open();
+                    MySqlDataReader reader = cmd.ExecuteReader();
+
+                    Dictionary<int, string> pacientes = new Dictionary<int, string>();
+                    while (reader.Read())
+                    {
+                        pacientes.Add(reader.GetInt32("idPaciente"), reader.GetString("NombreCompleto"));
+                    }
+
+                    cbPaciente.DataSource = new BindingSource(pacientes, null);
+                    cbPaciente.DisplayMember = "Value";
+                    cbPaciente.ValueMember = "Key";
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error al cargar pacientes: " + ex.Message);
+                }
+            }
         }
 
-        private void label1_Click(object sender, EventArgs e)
+        // Método para cargar especialidades en cbEspecialidad
+        private void LoadEspecialidades()
         {
+            using (MySqlConnection conn = Conexion.GetInstancia().CrearConexion())
+            {
+                string query = "SELECT idEspecialidad, nombre FROM especialidades";
+                MySqlCommand cmd = new MySqlCommand(query, conn);
 
+                try
+                {
+                    conn.Open();
+                    MySqlDataReader reader = cmd.ExecuteReader();
+
+                    Dictionary<int, string> especialidades = new Dictionary<int, string>();
+                    while (reader.Read())
+                    {
+                        especialidades.Add(reader.GetInt32("idEspecialidad"), reader.GetString("nombre"));
+                    }
+
+                    cbEspecialidad.DataSource = new BindingSource(especialidades, null);
+                    cbEspecialidad.DisplayMember = "Value";
+                    cbEspecialidad.ValueMember = "Key";
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error al cargar especialidades: " + ex.Message);
+                }
+            }
         }
 
-        private void textBox1_TextChanged(object sender, EventArgs e)
+        // Evento y método para cargar profesionales en cbProfesional al seleccionar una especialidad
+        private void cbEspecialidad_SelectedIndexChanged(object sender, EventArgs e)
         {
-
+            if (cbEspecialidad.SelectedItem != null)
+            {
+                int idEspecialidad = ((KeyValuePair<int, string>)cbEspecialidad.SelectedItem).Key;
+                LoadProfesionales(idEspecialidad);
+            }
         }
 
-        private void lblBuscarPacienteDetalle_Click(object sender, EventArgs e)
+        private void LoadProfesionales(int idEspecialidad)
         {
+            using (MySqlConnection conn = Conexion.GetInstancia().CrearConexion())
+            {
+                string query = "SELECT idProfesionalMedico, CONCAT(nombre, ' ', apellido) AS NombreCompleto FROM profesionales_medicos WHERE idEspecialidad = @idEspecialidad";
+                MySqlCommand cmd = new MySqlCommand(query, conn);
+                cmd.Parameters.AddWithValue("@idEspecialidad", idEspecialidad);
 
+                try
+                {
+                    conn.Open();
+                    MySqlDataReader reader = cmd.ExecuteReader();
+
+                    Dictionary<int, string> profesionales = new Dictionary<int, string>();
+                    while (reader.Read())
+                    {
+                        profesionales.Add(reader.GetInt32("idProfesionalMedico"), reader.GetString("NombreCompleto"));
+                    }
+
+                    cbProfesional.DataSource = new BindingSource(profesionales, null);
+                    cbProfesional.DisplayMember = "Value";
+                    cbProfesional.ValueMember = "Key";
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error al cargar profesionales: " + ex.Message);
+                }
+            }
         }
 
-        private void dataGridView4_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        // Configurar DateTimePicker para limitar la selección a los próximos 30 días
+        private void ConfigureDateTimePicker()
         {
+            dtpFecha.MinDate = DateTime.Today;
+            dtpFecha.MaxDate = DateTime.Today.AddDays(30);
+        }
 
+        // Eventos y métodos para cargar horarios disponibles en cbHora al seleccionar fecha o profesional
+        private void dtpFecha_ValueChanged(object sender, EventArgs e)
+        {
+            LoadHorasDisponibles();
+        }
+
+        private void cbProfesional_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            LoadHorasDisponibles();
+        }
+
+        private void LoadHorasDisponibles()
+        {
+            if (cbProfesional.SelectedItem == null)
+            {
+                cbHora.DataSource = null;
+                return;
+            }
+
+            int idProfesional = ((KeyValuePair<int, string>)cbProfesional.SelectedItem).Key;
+            DateTime fechaSeleccionada = dtpFecha.Value.Date;
+
+            using (MySqlConnection conn = Conexion.GetInstancia().CrearConexion())
+            {
+                string query = @"
+                    SELECT fh.idFranjaHoraria, fh.horaInicio, fh.horaFin
+                    FROM agendas a
+                    INNER JOIN franjas_horarias fh ON a.idAgenda = fh.idAgenda
+                    WHERE a.idProfesionalMedico = @idProfesional
+                    AND a.fecha = @fechaSeleccionada
+                    AND fh.estaReservado = FALSE";
+                MySqlCommand cmd = new MySqlCommand(query, conn);
+                cmd.Parameters.AddWithValue("@idProfesional", idProfesional);
+                cmd.Parameters.AddWithValue("@fechaSeleccionada", fechaSeleccionada);
+
+                try
+                {
+                    conn.Open();
+                    MySqlDataReader reader = cmd.ExecuteReader();
+
+                    Dictionary<int, string> horasDisponibles = new Dictionary<int, string>();
+                    while (reader.Read())
+                    {
+                        int idFranjaHoraria = reader.GetInt32("idFranjaHoraria");
+                        TimeSpan horaInicio = reader.GetTimeSpan("horaInicio");
+                        TimeSpan horaFin = reader.GetTimeSpan("horaFin");
+                        string horario = $"{horaInicio} - {horaFin}";
+                        horasDisponibles.Add(idFranjaHoraria, horario);
+                    }
+
+                    cbHora.DataSource = new BindingSource(horasDisponibles, null);
+                    cbHora.DisplayMember = "Value";
+                    cbHora.ValueMember = "Key";
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error al cargar horarios disponibles: " + ex.Message);
+                }
+            }
+        }
+
+        // Método para cargar métodos de reserva en cbMetodoReserva
+        private void LoadMetodosReserva()
+        {
+            Dictionary<string, string> metodosReserva = new Dictionary<string, string>()
+            {
+                { "Personal", "Personal" },
+                { "Telefónico", "Telefónico" },
+                { "Online", "Online" }
+            };
+
+            cbMetodoReserva.DataSource = new BindingSource(metodosReserva, null);
+            cbMetodoReserva.DisplayMember = "Value";
+            cbMetodoReserva.ValueMember = "Key";
+        }
+
+        // Evento y método para agendar turno al hacer clic en btnAgendarTurno
+        private void btnAgendarTurno_Click(object sender, EventArgs e)
+        {
+            AgendarTurno();
+        }
+
+        private void AgendarTurno()
+        {
+            if (cbPaciente.SelectedItem == null || cbProfesional.SelectedItem == null || cbHora.SelectedItem == null || cbMetodoReserva.SelectedItem == null)
+            {
+                MessageBox.Show("Por favor, complete todos los campos.");
+                return;
+            }
+
+            int idPaciente = ((KeyValuePair<int, string>)cbPaciente.SelectedItem).Key;
+            int idProfesional = ((KeyValuePair<int, string>)cbProfesional.SelectedItem).Key;
+            int idFranjaHoraria = ((KeyValuePair<int, string>)cbHora.SelectedItem).Key;
+            string metodoReserva = cbMetodoReserva.SelectedValue.ToString();
+            DateTime fechaSeleccionada = dtpFecha.Value.Date;
+
+            // Obtener detalles de la franja horaria seleccionada
+            TimeSpan horaInicio;
+            using (MySqlConnection conn = Conexion.GetInstancia().CrearConexion())
+            {
+                string queryFranja = "SELECT horaInicio FROM franjas_horarias WHERE idFranjaHoraria = @idFranjaHoraria";
+                MySqlCommand cmdFranja = new MySqlCommand(queryFranja, conn);
+                cmdFranja.Parameters.AddWithValue("@idFranjaHoraria", idFranjaHoraria);
+
+                try
+                {
+                    conn.Open();
+                    object result = cmdFranja.ExecuteScalar();
+                    if (result != null)
+                    {
+                        horaInicio = (TimeSpan)result;
+                    }
+                    else
+                    {
+                        MessageBox.Show("No se encontró la franja horaria seleccionada.");
+                        return;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error al obtener la hora de inicio: " + ex.Message);
+                    return;
+                }
+            }
+
+            // Calcular 'horaAtencion' combinando la fecha y 'horaInicio'
+            DateTime horaAtencion = fechaSeleccionada.Add(horaInicio);
+
+            // Insertar el turno en la tabla 'turnos' y actualizar 'franjas_horarias'
+            using (MySqlConnection conn = Conexion.GetInstancia().CrearConexion())
+            {
+                string insertTurno = @"
+                    INSERT INTO turnos (fecha, hora, estado, metodoReserva, modalidadPago, horaAcreditacion, tiempoEspera, horaAtencion, idPaciente, idProfesionalMedico, idFranjaHoraria)
+                    VALUES (@fecha, @hora, 'Programado', @metodoReserva, 'Por definir', NOW(), 0, @horaAtencion, @idPaciente, @idProfesionalMedico, @idFranjaHoraria);
+                    UPDATE franjas_horarias SET estaReservado = TRUE WHERE idFranjaHoraria = @idFranjaHoraria;";
+                MySqlCommand cmd = new MySqlCommand(insertTurno, conn);
+                cmd.Parameters.AddWithValue("@fecha", fechaSeleccionada);
+                cmd.Parameters.AddWithValue("@hora", horaInicio);
+                cmd.Parameters.AddWithValue("@metodoReserva", metodoReserva);
+                cmd.Parameters.AddWithValue("@horaAtencion", horaAtencion);
+                cmd.Parameters.AddWithValue("@idPaciente", idPaciente);
+                cmd.Parameters.AddWithValue("@idProfesionalMedico", idProfesional);
+                cmd.Parameters.AddWithValue("@idFranjaHoraria", idFranjaHoraria);
+
+                try
+                {
+                    conn.Open();
+                    cmd.ExecuteNonQuery();
+                    MessageBox.Show("Turno agendado correctamente.");
+                    // Actualizar los horarios disponibles
+                    LoadHorasDisponibles();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error al agendar el turno: " + ex.Message);
+                }
+            }
         }
     }
 }

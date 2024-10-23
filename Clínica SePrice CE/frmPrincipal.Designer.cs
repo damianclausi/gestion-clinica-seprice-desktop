@@ -37,9 +37,9 @@
             lblHora = new Label();
             lblMetodoReserva = new Label();
             lblFecha = new Label();
-            comboBox2 = new ComboBox();
+            cbProfesional = new ComboBox();
             lblProfesional = new Label();
-            comboBox1 = new ComboBox();
+            cbEspecialidad = new ComboBox();
             lblEspecielidad = new Label();
             cbPaciente = new ComboBox();
             lblPaciente = new Label();
@@ -139,9 +139,9 @@
             tabPage1.Controls.Add(lblHora);
             tabPage1.Controls.Add(lblMetodoReserva);
             tabPage1.Controls.Add(lblFecha);
-            tabPage1.Controls.Add(comboBox2);
+            tabPage1.Controls.Add(cbProfesional);
             tabPage1.Controls.Add(lblProfesional);
-            tabPage1.Controls.Add(comboBox1);
+            tabPage1.Controls.Add(cbEspecialidad);
             tabPage1.Controls.Add(lblEspecielidad);
             tabPage1.Controls.Add(cbPaciente);
             tabPage1.Controls.Add(lblPaciente);
@@ -153,7 +153,6 @@
             tabPage1.TabIndex = 0;
             tabPage1.Text = "Agendar Turno";
             tabPage1.UseVisualStyleBackColor = true;
-            tabPage1.Click += tabPage1_Click;
             // 
             // btnAgendarTurno
             // 
@@ -163,6 +162,7 @@
             btnAgendarTurno.TabIndex = 13;
             btnAgendarTurno.Text = "Agendar Turno";
             btnAgendarTurno.UseVisualStyleBackColor = true;
+            btnAgendarTurno.Click += btnAgendarTurno_Click;
             // 
             // cbMetodoReserva
             // 
@@ -214,13 +214,13 @@
             lblFecha.TabIndex = 7;
             lblFecha.Text = "Fecha";
             // 
-            // comboBox2
+            // cbProfesional
             // 
-            comboBox2.FormattingEnabled = true;
-            comboBox2.Location = new Point(41, 230);
-            comboBox2.Name = "comboBox2";
-            comboBox2.Size = new Size(121, 23);
-            comboBox2.TabIndex = 6;
+            cbProfesional.FormattingEnabled = true;
+            cbProfesional.Location = new Point(41, 230);
+            cbProfesional.Name = "cbProfesional";
+            cbProfesional.Size = new Size(121, 23);
+            cbProfesional.TabIndex = 6;
             // 
             // lblProfesional
             // 
@@ -231,13 +231,13 @@
             lblProfesional.TabIndex = 5;
             lblProfesional.Text = "Profesional";
             // 
-            // comboBox1
+            // cbEspecialidad
             // 
-            comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(41, 169);
-            comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(121, 23);
-            comboBox1.TabIndex = 4;
+            cbEspecialidad.FormattingEnabled = true;
+            cbEspecialidad.Location = new Point(41, 169);
+            cbEspecialidad.Name = "cbEspecialidad";
+            cbEspecialidad.Size = new Size(121, 23);
+            cbEspecialidad.TabIndex = 4;
             // 
             // lblEspecielidad
             // 
@@ -341,7 +341,6 @@
             lblTituloCancelarTurno.Size = new Size(224, 40);
             lblTituloCancelarTurno.TabIndex = 1;
             lblTituloCancelarTurno.Text = "Cancelar Turno";
-            lblTituloCancelarTurno.Click += label1_Click;
             // 
             // tabPage3
             // 
@@ -460,7 +459,6 @@
             tbBuscarPorDocumento.Name = "tbBuscarPorDocumento";
             tbBuscarPorDocumento.Size = new Size(228, 23);
             tbBuscarPorDocumento.TabIndex = 6;
-            tbBuscarPorDocumento.TextChanged += textBox1_TextChanged;
             // 
             // lblTituloBusqueda
             // 
@@ -604,7 +602,6 @@
             lblBuscarPacienteDetalle.Size = new Size(174, 21);
             lblBuscarPacienteDetalle.TabIndex = 8;
             lblBuscarPacienteDetalle.Text = "CORREGIR GRID VIEW";
-            lblBuscarPacienteDetalle.Click += lblBuscarPacienteDetalle_Click;
             // 
             // lblBuscarPaciente
             // 
@@ -701,7 +698,6 @@
             dataGridView4.RowTemplate.Height = 25;
             dataGridView4.Size = new Size(981, 280);
             dataGridView4.TabIndex = 8;
-            dataGridView4.CellContentClick += dataGridView4_CellContentClick;
             // 
             // dataGridViewTextBoxColumn18
             // 
@@ -776,9 +772,9 @@
         private Label lblHora;
         private Label lblMetodoReserva;
         private Label lblFecha;
-        private ComboBox comboBox2;
+        private ComboBox cbProfesional;
         private Label lblProfesional;
-        private ComboBox comboBox1;
+        private ComboBox cbEspecialidad;
         private Label lblEspecielidad;
         private ComboBox cbPaciente;
         private Label lblPaciente;
