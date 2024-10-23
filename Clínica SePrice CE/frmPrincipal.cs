@@ -16,6 +16,12 @@ namespace Clínica_SePrice_CE
             InitializeComponent();
             // No es necesario asociar el evento Load aquí si ya está asociado en el Diseñador
             // this.Load += frmPrincipal_Load;
+            this.FormClosed += frmPrincipal_FormClosed;
+        }
+
+        private void frmPrincipal_FormClosed(object? sender, FormClosedEventArgs e)
+        {
+            Application.Exit();
         }
 
         private void frmPrincipal_Load(object sender, EventArgs e)
