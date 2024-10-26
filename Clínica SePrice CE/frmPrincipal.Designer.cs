@@ -45,6 +45,8 @@
             lblPaciente = new Label();
             lblTituloAgendarNuevoTurno = new Label();
             tabPage2 = new TabPage();
+            txtIdCancelarTurno = new TextBox();
+            btnCancelarTurno = new Button();
             dgvCancelarTurno = new DataGridView();
             cId = new DataGridViewTextBoxColumn();
             cFecha = new DataGridViewTextBoxColumn();
@@ -52,7 +54,6 @@
             cPaciente = new DataGridViewTextBoxColumn();
             cProfesional = new DataGridViewTextBoxColumn();
             cEstado = new DataGridViewTextBoxColumn();
-            cAcciones = new DataGridViewTextBoxColumn();
             lblTituloCancelarTurno = new Label();
             tabPage3 = new TabPage();
             btnCancelar = new Button();
@@ -127,8 +128,9 @@
             tcMenuPrincipal.Location = new Point(22, 12);
             tcMenuPrincipal.Name = "tcMenuPrincipal";
             tcMenuPrincipal.SelectedIndex = 0;
-            tcMenuPrincipal.Size = new Size(1129, 859);
+            tcMenuPrincipal.Size = new Size(1045, 673);
             tcMenuPrincipal.TabIndex = 16;
+            
             // 
             // tabPage1
             // 
@@ -149,7 +151,7 @@
             tabPage1.Location = new Point(4, 24);
             tabPage1.Name = "tabPage1";
             tabPage1.Padding = new Padding(3);
-            tabPage1.Size = new Size(1121, 831);
+            tabPage1.Size = new Size(1037, 645);
             tabPage1.TabIndex = 0;
             tabPage1.Text = "Agendar Turno";
             tabPage1.UseVisualStyleBackColor = true;
@@ -277,24 +279,47 @@
             // 
             // tabPage2
             // 
+            tabPage2.Controls.Add(txtIdCancelarTurno);
+            tabPage2.Controls.Add(btnCancelarTurno);
             tabPage2.Controls.Add(dgvCancelarTurno);
             tabPage2.Controls.Add(lblTituloCancelarTurno);
             tabPage2.Location = new Point(4, 24);
             tabPage2.Name = "tabPage2";
             tabPage2.Padding = new Padding(3);
-            tabPage2.Size = new Size(1121, 831);
+            tabPage2.Size = new Size(1037, 645);
             tabPage2.TabIndex = 1;
             tabPage2.Text = "Cancelar Turno";
             tabPage2.UseVisualStyleBackColor = true;
             // 
+            // txtIdCancelarTurno
+            // 
+            txtIdCancelarTurno.ForeColor = SystemColors.WindowFrame;
+            txtIdCancelarTurno.Location = new Point(137, 589);
+            txtIdCancelarTurno.Name = "txtIdCancelarTurno";
+            txtIdCancelarTurno.Size = new Size(141, 23);
+            txtIdCancelarTurno.TabIndex = 4;
+            txtIdCancelarTurno.Text = "Ingrese número de id";
+            txtIdCancelarTurno.Enter += txtIdCancelarTurno_Enter;
+            // 
+            // btnCancelarTurno
+            // 
+            btnCancelarTurno.Location = new Point(17, 589);
+            btnCancelarTurno.Name = "btnCancelarTurno";
+            btnCancelarTurno.Size = new Size(102, 23);
+            btnCancelarTurno.TabIndex = 3;
+            btnCancelarTurno.Text = "Cancelar turno";
+            btnCancelarTurno.UseVisualStyleBackColor = true;
+            btnCancelarTurno.Click += btnCancelarTurno_Click;
+            // 
             // dgvCancelarTurno
             // 
+            dgvCancelarTurno.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvCancelarTurno.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvCancelarTurno.Columns.AddRange(new DataGridViewColumn[] { cId, cFecha, cHora, cPaciente, cProfesional, cEstado, cAcciones });
+            dgvCancelarTurno.Columns.AddRange(new DataGridViewColumn[] { cId, cFecha, cHora, cPaciente, cProfesional, cEstado });
             dgvCancelarTurno.Location = new Point(6, 93);
             dgvCancelarTurno.Name = "dgvCancelarTurno";
             dgvCancelarTurno.RowTemplate.Height = 25;
-            dgvCancelarTurno.Size = new Size(981, 462);
+            dgvCancelarTurno.Size = new Size(985, 447);
             dgvCancelarTurno.TabIndex = 2;
             // 
             // cId
@@ -327,11 +352,6 @@
             cEstado.HeaderText = "Estado";
             cEstado.Name = "cEstado";
             // 
-            // cAcciones
-            // 
-            cAcciones.HeaderText = "Accciones";
-            cAcciones.Name = "cAcciones";
-            // 
             // lblTituloCancelarTurno
             // 
             lblTituloCancelarTurno.AutoSize = true;
@@ -361,7 +381,7 @@
             tabPage3.Location = new Point(4, 24);
             tabPage3.Name = "tabPage3";
             tabPage3.Padding = new Padding(3);
-            tabPage3.Size = new Size(1121, 831);
+            tabPage3.Size = new Size(1037, 645);
             tabPage3.TabIndex = 2;
             tabPage3.Text = "Acreditar Turno";
             tabPage3.UseVisualStyleBackColor = true;
@@ -537,7 +557,7 @@
             tabPage4.Location = new Point(4, 24);
             tabPage4.Name = "tabPage4";
             tabPage4.Padding = new Padding(3);
-            tabPage4.Size = new Size(1121, 831);
+            tabPage4.Size = new Size(1037, 645);
             tabPage4.TabIndex = 3;
             tabPage4.Text = "Atencion Medica";
             tabPage4.UseVisualStyleBackColor = true;
@@ -675,7 +695,7 @@
             tabPage5.Controls.Add(label1);
             tabPage5.Location = new Point(4, 24);
             tabPage5.Name = "tabPage5";
-            tabPage5.Size = new Size(1121, 831);
+            tabPage5.Size = new Size(1037, 645);
             tabPage5.TabIndex = 4;
             tabPage5.Text = "Liquidaciones";
             tabPage5.UseVisualStyleBackColor = true;
@@ -738,7 +758,7 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1154, 962);
+            ClientSize = new Size(1079, 715);
             Controls.Add(tcMenuPrincipal);
             Name = "frmPrincipal";
             Text = "Clinica SePrice - Consultorios Externos";
@@ -785,13 +805,6 @@
         private DateTimePicker dtpFecha;
         private Label lblTituloCancelarTurno;
         private DataGridView dgvCancelarTurno;
-        private DataGridViewTextBoxColumn cId;
-        private DataGridViewTextBoxColumn cFecha;
-        private DataGridViewTextBoxColumn cHora;
-        private DataGridViewTextBoxColumn cPaciente;
-        private DataGridViewTextBoxColumn cProfesional;
-        private DataGridViewTextBoxColumn cEstado;
-        private DataGridViewTextBoxColumn cAcciones;
         private TextBox tbBuscarPorDocumento;
         private Label lblTituloBusqueda;
         private DataGridView dataGridView1;
@@ -839,5 +852,13 @@
         private DataGridViewTextBoxColumn dataGridViewTextBoxColumn22;
         private Label label1;
         private Button btnLiquidaciones;
+        private TextBox txtIdCancelarTurno;
+        private Button btnCancelarTurno;
+        private DataGridViewTextBoxColumn cId;
+        private DataGridViewTextBoxColumn cFecha;
+        private DataGridViewTextBoxColumn cHora;
+        private DataGridViewTextBoxColumn cPaciente;
+        private DataGridViewTextBoxColumn cProfesional;
+        private DataGridViewTextBoxColumn cEstado;
     }
 }

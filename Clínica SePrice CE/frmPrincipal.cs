@@ -2,7 +2,8 @@
 using System.Collections.Generic;
 using System.Windows.Forms;
 using MySql.Data.MySqlClient;
-using Clínica_SePrice_CE.Datos; // Ajusta el namespace si es necesario
+using Clínica_SePrice_CE.Datos;
+using System.Data; // Ajusta el namespace si es necesario
 
 namespace Clínica_SePrice_CE
 {
@@ -11,21 +12,9 @@ namespace Clínica_SePrice_CE
         internal string? rol;
         internal string? usuario;
 
-        public frmPrincipal()
-        {
-            InitializeComponent();
-            // No es necesario asociar el evento Load aquí si ya está asociado en el Diseñador
-            // this.Load += frmPrincipal_Load;
-            this.FormClosed += frmPrincipal_FormClosed;
-        }
-
-        private void frmPrincipal_FormClosed(object? sender, FormClosedEventArgs e)
-        {
-            Application.Exit();
-        }
-
         private void frmPrincipal_Load(object sender, EventArgs e)
         {
+            //AGENDAR TURNO
             LoadPacientes();
             LoadEspecialidades();
             LoadMetodosReserva();
@@ -38,7 +27,171 @@ namespace Clínica_SePrice_CE
 
             // Si ya asociaste el evento Click en el Diseñador, no es necesario asociarlo aquí
             // btnAgendarTurno.Click += btnAgendarTurno_Click;
+
+
+            //CANCELAR TURNO
+            CargarTurnos();
         }
+
+        //INICIO PESTAÑA CANCELAR TURNO
+        //CARGAR TURNOS
+
+        private void CargarTurnos()
+        {
+            try
+            {
+                // Limpiar el DataGridView antes de cargar los datos para evitar duplicados
+                dgvCancelarTurno.Columns.Clear();
+                dgvCancelarTurno.DataSource = null;
+
+                MySqlConnection conexion = Conexion.GetInstancia().CrearConexion();
+                string query = @"
+            SELECT 
+                t.idTurno AS ID,
+                t.fecha AS Fecha,
+                t.hora AS Hora,
+                CONCAT(p.nombre, ' ', p.apellido) AS Paciente,
+                CONCAT(pm.nombre, ' ', pm.apellido) AS Profesional,
+                e.nombre AS Especialidad,
+                t.estado AS Estado
+            FROM 
+                turnos t
+            JOIN 
+                pacientes p ON t.idPaciente = p.idPaciente
+            JOIN 
+                profesionales_medicos pm ON t.idProfesionalMedico = pm.idProfesionalMedico
+            JOIN 
+                especialidades e ON pm.idEspecialidad = e.idEspecialidad
+            JOIN 
+                franjas_horarias fh ON t.idFranjaHoraria = fh.idFranjaHoraria
+            ORDER BY 
+                t.idTurno ASC"; // Ordena por ID de forma ascendente
+
+                MySqlDataAdapter adapter = new MySqlDataAdapter(query, conexion);
+                DataTable dt = new DataTable();
+                adapter.Fill(dt);
+
+                // Asigna el DataTable al DataGridView
+                dgvCancelarTurno.AutoGenerateColumns = true;
+                dgvCancelarTurno.DataSource = dt;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al cargar los turnos: " + ex.Message);
+            }
+        }
+
+
+
+
+
+        //CANCELAR TURNOS
+        private void CancelarTurno()
+        {
+            try
+            {
+                int turnoId;
+                if (int.TryParse(txtIdCancelarTurno.Text, out turnoId))
+                {
+                    using (MySqlConnection conexion = Conexion.GetInstancia().CrearConexion())
+                    {
+                        conexion.Open();
+
+                        // Primero, verificar el estado actual del turno
+                        string queryEstado = "SELECT estado, idFranjaHoraria FROM turnos WHERE idTurno = @turnoId";
+                        MySqlCommand commandEstado = new MySqlCommand(queryEstado, conexion);
+                        commandEstado.Parameters.AddWithValue("@turnoId", turnoId);
+
+                        using (MySqlDataReader reader = commandEstado.ExecuteReader())
+                        {
+                            if (reader.Read())
+                            {
+                                string estadoActual = reader.GetString("estado");
+                                int idFranjaHoraria = reader.GetInt32("idFranjaHoraria");
+
+                                if (estadoActual == "Cancelado")
+                                {
+                                    MessageBox.Show("El turno ya se encuentra cancelado.");
+                                }
+                                else
+                                {
+                                    // Proceder a cancelar el turno y actualizar la franja horaria
+                                    reader.Close(); // Cerrar el DataReader antes de ejecutar otra consulta
+
+                                    // Iniciar una transacción para asegurar la integridad de los datos
+                                    MySqlTransaction transaction = conexion.BeginTransaction();
+
+                                    try
+                                    {
+                                        // Actualizar el estado del turno a 'Cancelado'
+                                        string queryCancelarTurno = "UPDATE turnos SET estado = 'Cancelado' WHERE idTurno = @turnoId";
+                                        MySqlCommand cmdCancelarTurno = new MySqlCommand(queryCancelarTurno, conexion, transaction);
+                                        cmdCancelarTurno.Parameters.AddWithValue("@turnoId", turnoId);
+                                        cmdCancelarTurno.ExecuteNonQuery();
+
+                                        // Actualizar la franja horaria para que esté disponible
+                                        string queryActualizarFranja = "UPDATE franjas_horarias SET estaReservado = FALSE WHERE idFranjaHoraria = @idFranjaHoraria";
+                                        MySqlCommand cmdActualizarFranja = new MySqlCommand(queryActualizarFranja, conexion, transaction);
+                                        cmdActualizarFranja.Parameters.AddWithValue("@idFranjaHoraria", idFranjaHoraria);
+                                        cmdActualizarFranja.ExecuteNonQuery();
+
+                                        // Confirmar la transacción
+                                        transaction.Commit();
+
+                                        MessageBox.Show("Turno cancelado exitosamente.");
+                                        CargarTurnos(); // Refresca el DataGridView
+                                    }
+                                    catch (Exception ex)
+                                    {
+                                        // Revertir la transacción en caso de error
+                                        transaction.Rollback();
+                                        MessageBox.Show("Error al cancelar el turno: " + ex.Message);
+                                    }
+                                }
+                            }
+                            else
+                            {
+                                MessageBox.Show("No se encontró el turno con el ID especificado.");
+                            }
+                        }
+                    }
+                }
+                else
+                {
+                    MessageBox.Show("Por favor ingrese un ID válido.");
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al cancelar el turno: " + ex.Message);
+            }
+        }
+
+
+
+
+
+
+
+        public frmPrincipal()
+        {
+            InitializeComponent();
+
+            // Asocia el evento Enter de la segunda pestaña al método de carga
+            tcMenuPrincipal.TabPages[1].Enter += new EventHandler(tcMenuPrincipal_Enter);
+
+
+            // No es necesario asociar el evento Load aquí si ya está asociado en el Diseñador
+            // this.Load += frmPrincipal_Load;
+            this.FormClosed += frmPrincipal_FormClosed;
+        }
+
+        private void frmPrincipal_FormClosed(object? sender, FormClosedEventArgs e)
+        {
+            Application.Exit();
+        }
+
+
 
         // Método para cargar pacientes en cbPaciente
         private void LoadPacientes()
@@ -305,5 +458,27 @@ namespace Clínica_SePrice_CE
                 }
             }
         }
+
+        private void txtIdCancelarTurno_Enter(object sender, EventArgs e)
+        {
+            /* este evento se ejecuta cuando llega el foco */
+            if (txtIdCancelarTurno.Text == "Ingrese número de id")
+            {
+                txtIdCancelarTurno.Text = "";
+            }
+
+        }
+
+        private void btnCancelarTurno_Click(object sender, EventArgs e)
+        {
+            CancelarTurno();
+        }
+
+        private void tcMenuPrincipal_Enter(object sender, EventArgs e)
+        {
+            CargarTurnos();
+        }
+
+        
     }
 }
