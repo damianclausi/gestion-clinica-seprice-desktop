@@ -33,8 +33,7 @@ namespace Clínica_SePrice_CE
             CargarTurnos();
         }
 
-        //INICIO PESTAÑA CANCELAR TURNO
-        //CARGAR TURNOS
+        //INICIO PESTAÑA CANCELAR TURNO        
         private void CargarTurnos()
         {
             try
@@ -79,8 +78,6 @@ namespace Clínica_SePrice_CE
                 MessageBox.Show("Error al cargar los turnos: " + ex.Message);
             }
         }
-
-        //CANCELAR TURNOS
         private void CancelarTurno()
         {
             try
@@ -164,7 +161,7 @@ namespace Clínica_SePrice_CE
 
         //FIN PESTAÑA CANCELAR TURNO
 
-        //INICIO PESTAÑA ACREDITAR TURNO
+        //INICIO PESTAÑA ACREDITAR TURNO        
         private void CargarTurnosAcreditar()
         {
             try
@@ -268,8 +265,6 @@ namespace Clínica_SePrice_CE
                 MessageBox.Show("Error al buscar el turno: " + ex.Message);
             }
         }
-
-
         private void cbTurnos_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (cbTurnos.SelectedValue != null)
@@ -278,7 +273,6 @@ namespace Clínica_SePrice_CE
                 CargarDetallesPago(turnoId);
             }
         }
-
         private void CargarDetallesPago(int turnoId)
         {
             try
@@ -335,8 +329,6 @@ namespace Clínica_SePrice_CE
                 MessageBox.Show("Error al cargar detalles de pago: " + ex.Message);
             }
         }
-
-
         private void AcreditarTurno()
         {
             try
@@ -395,12 +387,6 @@ namespace Clínica_SePrice_CE
                 MessageBox.Show("Error al acreditar el turno: " + ex.Message);
             }
         }
-
-
-
-
-
-
         private void Cancelar()
         {
             txtBuscarDNI.Clear();
@@ -412,6 +398,234 @@ namespace Clínica_SePrice_CE
             groupBoxPago.Enabled = false;
         }
 
+        //FIN PESTAÑA ACREDITAR TURNO
+
+        //INICIO PESTAÑA ATENCIÓN MEDICA
+
+        private void CargarPacientesEnEspera()
+        {
+            try
+            {
+                dgvPacientesEnEspera.Columns.Clear();
+                dgvPacientesEnEspera.DataSource = null;
+                MySqlConnection conexion = Conexion.GetInstancia().CrearConexion();
+                string query = @"
+            SELECT 
+                t.idTurno,
+                CONCAT(p.nombre, ' ', p.apellido) AS Paciente,
+                p.documentoIdentidad AS DNI,
+                t.horaAcreditacion AS Hora_Acreditacion,
+                IFNULL(p.obraSocial, 'Particular') AS Obra_Social
+            FROM 
+                turnos t
+            JOIN 
+                pacientes p ON t.idPaciente = p.idPaciente
+            WHERE 
+                t.estado = 'Acreditado'
+            ORDER BY 
+                t.horaAcreditacion ASC";
+
+                MySqlDataAdapter adapter = new MySqlDataAdapter(query, conexion);
+                DataTable dt = new DataTable();
+                adapter.Fill(dt);
+
+                // Cargar el DataGridView
+                dgvPacientesEnEspera.DataSource = dt;
+
+                // Cargar el ComboBox con los mismos datos
+                cbPacientesEnEspera.DisplayMember = "Paciente";
+                cbPacientesEnEspera.ValueMember = "idTurno";
+                cbPacientesEnEspera.DataSource = dt;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al cargar los pacientes en espera: " + ex.Message);
+            }
+        }
+
+
+        private void btnAtenderPaciente_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (cbPacientesEnEspera.SelectedValue == null)
+                {
+                    MessageBox.Show("Seleccione un paciente de la lista para atender.");
+                    return;
+                }
+
+                int turnoId = Convert.ToInt32(cbPacientesEnEspera.SelectedValue);
+
+                // Actualizar el estado del turno a "Finalizado"
+                MySqlConnection conexion = Conexion.GetInstancia().CrearConexion();
+                string updateTurnoQuery = "UPDATE turnos SET estado = 'Finalizado' WHERE idTurno = @turnoId";
+                MySqlCommand updateTurnoCommand = new MySqlCommand(updateTurnoQuery, conexion);
+                updateTurnoCommand.Parameters.AddWithValue("@turnoId", turnoId);
+
+                conexion.Open();
+                updateTurnoCommand.ExecuteNonQuery();
+                conexion.Close();
+
+                // Remover el paciente de dgvPacientesEnEspera y cbPacientesEnEspera
+                foreach (DataGridViewRow row in dgvPacientesEnEspera.Rows)
+                {
+                    if (Convert.ToInt32(row.Cells["idTurno"].Value) == turnoId)
+                    {
+                        dgvPacientesEnEspera.Rows.Remove(row);
+                        break;
+                    }
+                }
+
+                // Actualizar el ComboBox
+                DataTable dt = (DataTable)cbPacientesEnEspera.DataSource;
+                DataRow[] rows = dt.Select("idTurno = " + turnoId);
+                if (rows.Length > 0)
+                {
+                    dt.Rows.Remove(rows[0]);
+                }
+
+                MessageBox.Show("El paciente ha sido atendido y su turno finalizado.");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al atender al paciente: " + ex.Message);
+            }
+        }
+
+        private void BuscarHistoriaClinica()
+        {
+            try
+            {
+                string dni = txtBuscarDNIHistoriaClinica.Text.Trim();
+
+                if (string.IsNullOrEmpty(dni))
+                {
+                    MessageBox.Show("Por favor, ingrese un documento de identidad (DNI).");
+                    return;
+                }
+
+                MySqlConnection conexion = Conexion.GetInstancia().CrearConexion();
+                string query = @"
+            SELECT hc.notas
+            FROM historias_clinicas hc
+            JOIN pacientes p ON hc.idPaciente = p.idPaciente
+            WHERE p.documentoIdentidad = @dni";
+
+                MySqlCommand command = new MySqlCommand(query, conexion);
+                command.Parameters.AddWithValue("@dni", dni);
+
+                conexion.Open();
+                object result = command.ExecuteScalar();
+                if (result != null)
+                {
+                    txtHistoriaClinica.Text = result.ToString();
+                }
+                else
+                {
+                    MessageBox.Show("No se encontró historia clínica para el DNI ingresado.");
+                    txtHistoriaClinica.Clear();
+                }
+
+                conexion.Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al buscar la historia clínica: " + ex.Message);
+            }
+        }
+        
+
+
+        private void btnBuscarPaciente_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                string dni = txtBuscarDNIHistoriaClinica.Text.Trim();
+
+                if (string.IsNullOrEmpty(dni))
+                {
+                    MessageBox.Show("Por favor, ingrese un documento de identidad (DNI).");
+                    return;
+                }
+
+                MySqlConnection conexion = Conexion.GetInstancia().CrearConexion();
+                string query = @"
+            SELECT hc.notas
+            FROM historias_clinicas hc
+            JOIN pacientes p ON hc.idPaciente = p.idPaciente
+            WHERE p.documentoIdentidad = @dni";
+
+                MySqlCommand command = new MySqlCommand(query, conexion);
+                command.Parameters.AddWithValue("@dni", dni);
+
+                conexion.Open();
+                object result = command.ExecuteScalar();
+                if (result != null)
+                {
+                    txtHistoriaClinica.Text = result.ToString();
+                    txtHistoriaClinica.ReadOnly = true; // Desactiva la edición
+                }
+                else
+                {
+                    MessageBox.Show("No se encontró historia clínica para el DNI ingresado.");
+                    txtHistoriaClinica.Clear();
+                    txtHistoriaClinica.ReadOnly = true; // Desactiva la edición si no se encuentra nada
+                }
+
+                conexion.Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al buscar la historia clínica: " + ex.Message);
+            }
+        }
+
+
+
+        private void btnGuardarCambiosHistoriaClinica_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                // Verifica que se haya ingresado un DNI y que haya contenido en txtHistoriaClinica
+                if (string.IsNullOrEmpty(txtBuscarDNIHistoriaClinica.Text) || string.IsNullOrEmpty(txtHistoriaClinica.Text))
+                {
+                    MessageBox.Show("Por favor, ingrese un DNI y las notas de la historia clínica.");
+                    return;
+                }
+
+                string dni = txtBuscarDNIHistoriaClinica.Text.Trim();
+                string notas = txtHistoriaClinica.Text;
+
+                MySqlConnection conexion = Conexion.GetInstancia().CrearConexion();
+                string query = @"
+            UPDATE historias_clinicas hc
+            JOIN pacientes p ON hc.idPaciente = p.idPaciente
+            SET hc.notas = @notas
+            WHERE p.documentoIdentidad = @dni";
+
+                MySqlCommand command = new MySqlCommand(query, conexion);
+                command.Parameters.AddWithValue("@dni", dni);
+                command.Parameters.AddWithValue("@notas", notas);
+
+                conexion.Open();
+                int rowsAffected = command.ExecuteNonQuery();
+                conexion.Close();
+
+                if (rowsAffected > 0)
+                {
+                    MessageBox.Show("Cambios en la historia clínica guardados exitosamente.");
+                    txtHistoriaClinica.ReadOnly = true; // Desactiva la edición después de guardar
+                }
+                else
+                {
+                    MessageBox.Show("No se encontró historia clínica para actualizar.");
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al guardar los cambios en la historia clínica: " + ex.Message);
+            }
+        }
 
 
 
@@ -422,8 +636,7 @@ namespace Clínica_SePrice_CE
 
 
 
-
-
+        //FIN PESTAÑA ATENCIÓN MEDICA
 
 
 
@@ -439,9 +652,18 @@ namespace Clínica_SePrice_CE
             tcMenuPrincipal.TabPages[2].Enter += new EventHandler(tcMenuPrincipal_Enter2);
 
 
+            //Atención  Médica
+            tcMenuPrincipal.TabPages[3].Enter += new EventHandler(tcMenuPrincipal_Enter3);
+
+
             // No es necesario asociar el evento Load aquí si ya está asociado en el Diseñador
             // this.Load += frmPrincipal_Load;
             this.FormClosed += frmPrincipal_FormClosed;
+        }
+
+        private void tcMenuPrincipal_Enter3(object? sender, EventArgs e)
+        {
+            CargarPacientesEnEspera();
         }
 
         private void frmPrincipal_FormClosed(object? sender, FormClosedEventArgs e)
@@ -769,6 +991,90 @@ namespace Clínica_SePrice_CE
             // Recargar el DataGridView con la lista completa de turnos
             CargarTurnosAcreditar();
         }
+
+        private void dataGridView2_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
+
+        private void lblBuscarPaciente_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtIdCancelarTurno_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtBuscarDNIHistoriaClinica_Enter(object sender, EventArgs e)
+        {
+            if (txtBuscarDNIHistoriaClinica.Text == "Ingrese número de DNI")
+            {
+                txtBuscarDNIHistoriaClinica.Text = "";
+            }
+        }
+
+        private void btnEditarHistoriaClinica_Click_1(object sender, EventArgs e)
+        {
+            if (!string.IsNullOrEmpty(txtHistoriaClinica.Text))
+            {
+                txtHistoriaClinica.ReadOnly = false; // Habilita la edición
+                MessageBox.Show("Ahora puede editar la historia clínica.");
+            }
+            else
+            {
+                MessageBox.Show("No hay historia clínica cargada para editar.");
+            }
+        }
+
+
+        private void btnGuardarCambiosHistoriaClinica_Click_1(object sender, EventArgs e)
+        {
+            try
+            {
+                // Verifica que se haya ingresado un DNI y que haya contenido en txtHistoriaClinica
+                if (string.IsNullOrEmpty(txtBuscarDNIHistoriaClinica.Text) || string.IsNullOrEmpty(txtHistoriaClinica.Text))
+                {
+                    MessageBox.Show("Por favor, ingrese un DNI y las notas de la historia clínica.");
+                    return;
+                }
+
+                string dni = txtBuscarDNIHistoriaClinica.Text.Trim();
+                string notas = txtHistoriaClinica.Text;
+
+                MySqlConnection conexion = Conexion.GetInstancia().CrearConexion();
+                string query = @"
+            UPDATE historias_clinicas hc
+            JOIN pacientes p ON hc.idPaciente = p.idPaciente
+            SET hc.notas = @notas
+            WHERE p.documentoIdentidad = @dni";
+
+                MySqlCommand command = new MySqlCommand(query, conexion);
+                command.Parameters.AddWithValue("@dni", dni);
+                command.Parameters.AddWithValue("@notas", notas);
+
+                conexion.Open();
+                int rowsAffected = command.ExecuteNonQuery();
+                conexion.Close();
+
+                if (rowsAffected > 0)
+                {
+                    MessageBox.Show("Cambios en la historia clínica guardados exitosamente.");
+                    txtHistoriaClinica.ReadOnly = true; // Desactiva la edición después de guardar
+                }
+                else
+                {
+                    MessageBox.Show("No se encontró historia clínica para actualizar.");
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al guardar los cambios en la historia clínica: " + ex.Message);
+            }
+        }
+
+        
 
     }
 }
