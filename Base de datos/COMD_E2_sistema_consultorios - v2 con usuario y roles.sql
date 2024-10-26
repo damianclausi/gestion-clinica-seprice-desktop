@@ -104,8 +104,7 @@ CREATE TABLE pagos (
   monto DECIMAL(10, 2) NOT NULL,
   fecha DATE NOT NULL,
   metodo VARCHAR(50) NOT NULL,
-  estado VARCHAR(50) NOT NULL,
-  tipoPago VARCHAR(50) NOT NULL,
+  estado VARCHAR(50) NOT NULL,  
   idPaciente INT NOT NULL,
   idTurno INT NOT NULL,
   FOREIGN KEY (idPaciente) REFERENCES pacientes(idPaciente),
@@ -216,17 +215,17 @@ INSERT INTO turnos (fecha, hora, estado, metodoReserva, modalidadPago, horaAcred
 ('2023-10-19', '10:30:00', 'Programado', 'Telefónico', 'Particular', '2023-10-19 10:20:00', 10, '2023-10-19 10:30:00', 10, 10, 10);
 
 -- Inserción de datos en la tabla pagos
-INSERT INTO pagos (monto, fecha, metodo, estado, tipoPago, idPaciente, idTurno) VALUES
-(1500.00, '2023-10-10', 'Efectivo', 'Pagado', 'Consulta', 1, 1),
-(1200.00, '2023-10-11', 'Tarjeta', 'Pagado', 'Consulta', 2, 2),
-(1000.00, '2023-10-12', 'Efectivo', 'Pagado', 'Consulta', 3, 3),
-(1000.00, '2023-10-13', 'Tarjeta', 'Pagado', 'Consulta', 4, 4),
-(1000.00, '2023-10-14', 'Efectivo', 'Pagado', 'Consulta', 5, 5),
-(1000.00, '2023-10-15', 'Tarjeta', 'Pagado', 'Consulta', 6, 6),
-(1500.00, '2023-10-16', 'Efectivo', 'Pagado', 'Consulta', 7, 7),
-(1200.00, '2023-10-17', 'Transferencia', 'Pagado', 'Consulta', 8, 8),
-(1000.00, '2023-10-18', 'Efectivo', 'Pagado', 'Consulta', 9, 9),
-(1000.00, '2023-10-19', 'Tarjeta', 'Pagado', 'Consulta', 10, 10);
+INSERT INTO pagos (monto, fecha, metodo, estado,idPaciente, idTurno) VALUES
+(1500.00, '2023-10-10', 'Efectivo', 'Pagado', 1, 1),
+(1200.00, '2023-10-11', 'Tarjeta', 'Pagado', 2, 2),
+(1000.00, '2023-10-12', 'Obra Social', 'Pagado',3, 3),
+(1000.00, '2023-10-13', 'Tarjeta', 'Pagado',  4, 4),
+(1000.00, '2023-10-14', 'Efectivo', 'Pagado', 5, 5),
+(1000.00, '2023-10-15', 'Obra Social', 'Pagado',  6, 6),
+(1500.00, '2023-10-16', 'Efectivo', 'Pagado', 7, 7),
+(1200.00, '2023-10-17', 'Obra Social', 'Pagado',8, 8),
+(1000.00, '2023-10-18', 'Efectivo', 'Pagado', 9, 9),
+(1000.00, '2023-10-19', 'Tarjeta', 'Pagado', 10, 10);
 
 -- Inserción de datos en la tabla liquidaciones
 INSERT INTO liquidaciones (fechaInicio, fechaFin, montoTotal, numeroPacientes, detalles, idProfesionalMedico) VALUES

@@ -35,7 +35,6 @@ namespace Clínica_SePrice_CE
 
         //INICIO PESTAÑA CANCELAR TURNO
         //CARGAR TURNOS
-
         private void CargarTurnos()
         {
             try
@@ -80,10 +79,6 @@ namespace Clínica_SePrice_CE
                 MessageBox.Show("Error al cargar los turnos: " + ex.Message);
             }
         }
-
-
-
-
 
         //CANCELAR TURNOS
         private void CancelarTurno()
@@ -167,6 +162,266 @@ namespace Clínica_SePrice_CE
             }
         }
 
+        //FIN PESTAÑA CANCELAR TURNO
+
+        //INICIO PESTAÑA ACREDITAR TURNO
+        private void CargarTurnosAcreditar()
+        {
+            try
+            {
+                dgvAcreditarTurno.Columns.Clear();
+                dgvAcreditarTurno.DataSource = null;
+
+                MySqlConnection conexion = Conexion.GetInstancia().CrearConexion();
+                string query = @"
+            SELECT 
+                t.idTurno AS ID_Turno,
+                CONCAT(p.nombre, ' ', p.apellido) AS Paciente,
+                p.documentoIdentidad AS DNI,
+                t.fecha AS Fecha,
+                t.hora AS Hora,
+                CONCAT(pm.nombre, ' ', pm.apellido) AS Profesional,
+                t.estado AS Estado
+            FROM 
+                turnos t
+            JOIN 
+                pacientes p ON t.idPaciente = p.idPaciente
+            JOIN 
+                profesionales_medicos pm ON t.idProfesionalMedico = pm.idProfesionalMedico
+            ORDER BY 
+                t.idTurno ASC";
+
+                MySqlDataAdapter adapter = new MySqlDataAdapter(query, conexion);
+                DataTable dt = new DataTable();
+                adapter.Fill(dt);
+
+                dgvAcreditarTurno.AutoGenerateColumns = true;
+                dgvAcreditarTurno.DataSource = dt;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al cargar los turnos: " + ex.Message);
+            }
+        }
+        private void BuscarPorDNI()
+        {
+            try
+            {
+                string dni = txtBuscarDNI.Text.Trim();
+
+                if (string.IsNullOrEmpty(dni))
+                {
+                    MessageBox.Show("Por favor, ingrese un documento de identidad (DNI).");
+                    return;
+                }
+
+                MySqlConnection conexion = Conexion.GetInstancia().CrearConexion();
+                string query = @"
+            SELECT 
+                t.idTurno AS ID_Turno,
+                CONCAT(p.nombre, ' ', p.apellido) AS Paciente,
+                t.fecha AS Fecha,
+                t.hora AS Hora,
+                CONCAT(pm.nombre, ' ', pm.apellido) AS Profesional,
+                t.estado AS Estado
+            FROM 
+                turnos t
+            JOIN 
+                pacientes p ON t.idPaciente = p.idPaciente
+            JOIN 
+                profesionales_medicos pm ON t.idProfesionalMedico = pm.idProfesionalMedico
+            WHERE 
+                p.documentoIdentidad = @dni AND t.estado = 'Programado'
+            ORDER BY 
+                t.idTurno ASC";
+
+                MySqlCommand command = new MySqlCommand(query, conexion);
+                command.Parameters.AddWithValue("@dni", dni);
+
+                MySqlDataAdapter adapter = new MySqlDataAdapter(command);
+                DataTable dt = new DataTable();
+                adapter.Fill(dt);
+
+                if (dt.Rows.Count > 0)
+                {
+                    // Actualizar el DataGridView con los datos del paciente filtrados por DNI
+                    dgvAcreditarTurno.DataSource = dt;
+                    dgvAcreditarTurno.AutoGenerateColumns = true;
+
+                    // Cargar los turnos en el ComboBox para selección
+                    cbTurnos.DisplayMember = "ID_Turno";
+                    cbTurnos.ValueMember = "ID_Turno";
+                    cbTurnos.DataSource = dt;
+
+                    groupBoxPago.Enabled = true;  // Habilita el grupo de pago
+                }
+                else
+                {
+                    MessageBox.Show("No se encontraron turnos programados para el DNI ingresado.");
+                    groupBoxPago.Enabled = false;
+                    cbTurnos.DataSource = null;
+                    dgvAcreditarTurno.DataSource = null;  // Limpiar el DataGridView si no hay resultados
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al buscar el turno: " + ex.Message);
+            }
+        }
+
+
+        private void cbTurnos_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (cbTurnos.SelectedValue != null)
+            {
+                int turnoId = Convert.ToInt32(cbTurnos.SelectedValue);
+                CargarDetallesPago(turnoId);
+            }
+        }
+
+        private void CargarDetallesPago(int turnoId)
+        {
+            try
+            {
+                MySqlConnection conexion = Conexion.GetInstancia().CrearConexion();
+                string query = @"
+            SELECT 
+                IFNULL(p.obraSocial, 'Particular') AS ObraSocial,
+                pm.tarifaPorConsulta AS Monto
+            FROM 
+                turnos t
+            JOIN 
+                pacientes p ON t.idPaciente = p.idPaciente
+            JOIN 
+                profesionales_medicos pm ON t.idProfesionalMedico = pm.idProfesionalMedico
+            WHERE 
+                t.idTurno = @turnoId";
+
+                MySqlCommand command = new MySqlCommand(query, conexion);
+                command.Parameters.AddWithValue("@turnoId", turnoId);
+
+                conexion.Open();
+                using (MySqlDataReader reader = command.ExecuteReader())
+                {
+                    if (reader.Read())
+                    {
+                        // Obtener nombre de la obra social o indicar "Particular" si no tiene
+                        string obraSocial = reader["ObraSocial"].ToString();
+                        string modalidadObraSocial = (obraSocial != "Particular") ? $"Obra Social: {obraSocial}" : "Particular";
+
+                        // Carga modalidad de pago con las opciones solicitadas
+                        cbMetodoPago.Items.Clear();
+                        cbMetodoPago.Items.Add(modalidadObraSocial);
+                        cbMetodoPago.Items.Add("Tarjeta");
+                        cbMetodoPago.Items.Add("Efectivo");
+                        cbMetodoPago.Items.Add("Transferencia");
+                        cbMetodoPago.SelectedIndex = 0;
+
+                        // Carga monto asociado al profesional médico
+                        txtMonto.Text = reader["Monto"].ToString();
+
+                        // Habilita el groupBox de pago solo cuando se cargan los datos
+                        groupBoxPago.Enabled = true;
+                    }
+                    else
+                    {
+                        MessageBox.Show("No se encontraron detalles de pago para el turno seleccionado.");
+                    }
+                }
+                conexion.Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al cargar detalles de pago: " + ex.Message);
+            }
+        }
+
+
+        private void AcreditarTurno()
+        {
+            try
+            {
+                if (cbTurnos.SelectedValue == null || string.IsNullOrEmpty(cbMetodoPago.Text))
+                {
+                    MessageBox.Show("Seleccione un turno y complete los datos de pago.");
+                    return;
+                }
+
+                int turnoId = Convert.ToInt32(cbTurnos.SelectedValue);
+                string metodoPago = cbMetodoPago.Text;
+                decimal monto = Convert.ToDecimal(txtMonto.Text);
+
+                MySqlConnection conexion = Conexion.GetInstancia().CrearConexion();
+                conexion.Open();
+
+                // Verificar el estado actual del turno
+                string checkEstadoQuery = "SELECT estado FROM turnos WHERE idTurno = @turnoId";
+                MySqlCommand checkEstadoCommand = new MySqlCommand(checkEstadoQuery, conexion);
+                checkEstadoCommand.Parameters.AddWithValue("@turnoId", turnoId);
+                string estadoActual = checkEstadoCommand.ExecuteScalar()?.ToString();
+
+                if (estadoActual == "Acreditado")
+                {
+                    MessageBox.Show("El turno ya está acreditado y no se puede pagar nuevamente.");
+                    conexion.Close();
+                    return;
+                }
+
+                // Actualizar el estado del turno a "Acreditado"
+                string updateTurnoQuery = "UPDATE turnos SET estado = 'Acreditado' WHERE idTurno = @turnoId";
+                MySqlCommand updateTurnoCommand = new MySqlCommand(updateTurnoQuery, conexion);
+                updateTurnoCommand.Parameters.AddWithValue("@turnoId", turnoId);
+                updateTurnoCommand.ExecuteNonQuery();
+
+                // Insertar registro de pago en la tabla "pagos"
+                string insertPagoQuery = @"
+            INSERT INTO pagos (monto, fecha, metodo, estado, idPaciente, idTurno) 
+            VALUES (@monto, CURDATE(), @metodoPago, 'Pagado', 
+                    (SELECT idPaciente FROM turnos WHERE idTurno = @turnoId), @turnoId)";
+                MySqlCommand insertPagoCommand = new MySqlCommand(insertPagoQuery, conexion);
+                insertPagoCommand.Parameters.AddWithValue("@turnoId", turnoId);
+                insertPagoCommand.Parameters.AddWithValue("@metodoPago", metodoPago);
+                insertPagoCommand.Parameters.AddWithValue("@monto", monto);
+                insertPagoCommand.ExecuteNonQuery();
+
+                conexion.Close();
+                MessageBox.Show("Turno acreditado y pago registrado exitosamente.");
+
+                // Refresca el DataGridView
+                CargarTurnosAcreditar();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al acreditar el turno: " + ex.Message);
+            }
+        }
+
+
+
+
+
+
+        private void Cancelar()
+        {
+            txtBuscarDNI.Clear();
+            cbTurnos.DataSource = null;
+            cbTurnos.Items.Clear();
+            cbMetodoPago.Items.Clear();
+            cbMetodoPago.Items.Clear();
+            txtMonto.Clear();
+            groupBoxPago.Enabled = false;
+        }
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -178,7 +433,10 @@ namespace Clínica_SePrice_CE
             InitializeComponent();
 
             // Asocia el evento Enter de la segunda pestaña al método de carga
-            tcMenuPrincipal.TabPages[1].Enter += new EventHandler(tcMenuPrincipal_Enter);
+            tcMenuPrincipal.TabPages[1].Enter += new EventHandler(tcMenuPrincipal_Enter2);
+
+            //Acreditar turno
+            tcMenuPrincipal.TabPages[2].Enter += new EventHandler(tcMenuPrincipal_Enter2);
 
 
             // No es necesario asociar el evento Load aquí si ya está asociado en el Diseñador
@@ -479,6 +737,38 @@ namespace Clínica_SePrice_CE
             CargarTurnos();
         }
 
-        
+        private void tcMenuPrincipal_Enter2(object sender, EventArgs e)
+        {
+            CargarTurnosAcreditar();
+        }
+
+        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
+
+        private void btnBuscar_Click(object sender, EventArgs e)
+        {
+            BuscarPorDNI();
+        }
+
+        private void btnAcreditarTurno_Click(object sender, EventArgs e)
+        {
+            AcreditarTurno();
+        }
+
+        private void btnCancelar_Click(object sender, EventArgs e)
+        {
+            // Limpiar campos de búsqueda y selección
+            txtBuscarDNI.Clear();
+            cbTurnos.DataSource = null;
+            cbMetodoPago.SelectedIndex = -1;
+            txtMonto.Clear();
+            groupBoxPago.Enabled = false;
+
+            // Recargar el DataGridView con la lista completa de turnos
+            CargarTurnosAcreditar();
+        }
+
     }
 }
