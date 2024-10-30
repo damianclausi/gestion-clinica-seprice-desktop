@@ -56,6 +56,7 @@
             cEstado = new DataGridViewTextBoxColumn();
             lblTituloCancelarTurno = new Label();
             tabPage3 = new TabPage();
+            btnReload = new Button();
             groupBoxPago = new GroupBox();
             lblMonto = new Label();
             btnCancelar = new Button();
@@ -89,6 +90,10 @@
             lblBuscarHistoriaClinica = new Label();
             lblHistoriaClinica = new Label();
             dgvPacientesEnEspera = new DataGridView();
+            cAtencionMedicaPaciente = new DataGridViewTextBoxColumn();
+            cAtencionMedicaDNI = new DataGridViewTextBoxColumn();
+            cAtencionMedicaHoraAcreditacion = new DataGridViewTextBoxColumn();
+            cAtencionMedicaObraSocial = new DataGridViewTextBoxColumn();
             lblPacientes = new Label();
             lblAtencionMedica = new Label();
             tabPage5 = new TabPage();
@@ -105,10 +110,6 @@
             cLiquidacionesHonorariosNumeroDePacientes = new DataGridViewTextBoxColumn();
             cLiquidacionesHonorariosMontoFinal = new DataGridViewTextBoxColumn();
             label1 = new Label();
-            cAtencionMedicaPaciente = new DataGridViewTextBoxColumn();
-            cAtencionMedicaDNI = new DataGridViewTextBoxColumn();
-            cAtencionMedicaHoraAcreditacion = new DataGridViewTextBoxColumn();
-            cAtencionMedicaObraSocial = new DataGridViewTextBoxColumn();
             tcMenuPrincipal.SuspendLayout();
             tabPage1.SuspendLayout();
             tabPage2.SuspendLayout();
@@ -132,7 +133,7 @@
             tcMenuPrincipal.Location = new Point(12, 22);
             tcMenuPrincipal.Name = "tcMenuPrincipal";
             tcMenuPrincipal.SelectedIndex = 0;
-            tcMenuPrincipal.Size = new Size(790, 539);
+            tcMenuPrincipal.Size = new Size(830, 560);
             tcMenuPrincipal.TabIndex = 16;
             // 
             // tabPage1
@@ -154,7 +155,7 @@
             tabPage1.Location = new Point(4, 24);
             tabPage1.Name = "tabPage1";
             tabPage1.Padding = new Padding(3);
-            tabPage1.Size = new Size(782, 511);
+            tabPage1.Size = new Size(822, 532);
             tabPage1.TabIndex = 0;
             tabPage1.Text = "Agendar Turno";
             tabPage1.UseVisualStyleBackColor = true;
@@ -289,7 +290,7 @@
             tabPage2.Location = new Point(4, 24);
             tabPage2.Name = "tabPage2";
             tabPage2.Padding = new Padding(3);
-            tabPage2.Size = new Size(782, 511);
+            tabPage2.Size = new Size(822, 532);
             tabPage2.TabIndex = 1;
             tabPage2.Text = "Cancelar Turno";
             tabPage2.UseVisualStyleBackColor = true;
@@ -368,6 +369,7 @@
             // 
             // tabPage3
             // 
+            tabPage3.Controls.Add(btnReload);
             tabPage3.Controls.Add(groupBoxPago);
             tabPage3.Controls.Add(lblTurnosPaciente);
             tabPage3.Controls.Add(cbTurnos);
@@ -380,10 +382,21 @@
             tabPage3.Location = new Point(4, 24);
             tabPage3.Name = "tabPage3";
             tabPage3.Padding = new Padding(3);
-            tabPage3.Size = new Size(782, 511);
+            tabPage3.Size = new Size(822, 532);
             tabPage3.TabIndex = 2;
             tabPage3.Text = "Acreditar Turno";
             tabPage3.UseVisualStyleBackColor = true;
+            // 
+            // btnReload
+            // 
+            btnReload.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point);
+            btnReload.Location = new Point(337, 405);
+            btnReload.Name = "btnReload";
+            btnReload.Size = new Size(32, 23);
+            btnReload.TabIndex = 23;
+            btnReload.Text = "⟳";
+            btnReload.UseVisualStyleBackColor = true;
+            btnReload.Click += btnReload_Click;
             // 
             // groupBoxPago
             // 
@@ -483,7 +496,7 @@
             // 
             // btnBuscar
             // 
-            btnBuscar.Location = new Point(281, 405);
+            btnBuscar.Location = new Point(244, 405);
             btnBuscar.Name = "btnBuscar";
             btnBuscar.Size = new Size(75, 23);
             btnBuscar.TabIndex = 7;
@@ -495,8 +508,9 @@
             // 
             txtBuscarDNI.Location = new Point(31, 406);
             txtBuscarDNI.Name = "txtBuscarDNI";
-            txtBuscarDNI.Size = new Size(228, 23);
+            txtBuscarDNI.Size = new Size(198, 23);
             txtBuscarDNI.TabIndex = 6;
+            txtBuscarDNI.TextChanged += txtBuscarDNI_TextChanged;
             // 
             // lblTituloBusqueda
             // 
@@ -581,7 +595,7 @@
             tabPage4.Location = new Point(4, 24);
             tabPage4.Name = "tabPage4";
             tabPage4.Padding = new Padding(3);
-            tabPage4.Size = new Size(782, 511);
+            tabPage4.Size = new Size(822, 532);
             tabPage4.TabIndex = 3;
             tabPage4.Text = "Atencion Medica";
             tabPage4.UseVisualStyleBackColor = true;
@@ -589,7 +603,7 @@
             // 
             // btnGuardarCambiosHistoriaClinica
             // 
-            btnGuardarCambiosHistoriaClinica.Location = new Point(830, 440);
+            btnGuardarCambiosHistoriaClinica.Location = new Point(697, 430);
             btnGuardarCambiosHistoriaClinica.Name = "btnGuardarCambiosHistoriaClinica";
             btnGuardarCambiosHistoriaClinica.Size = new Size(119, 30);
             btnGuardarCambiosHistoriaClinica.TabIndex = 17;
@@ -599,7 +613,7 @@
             // 
             // btnEditarHistoriaClinica
             // 
-            btnEditarHistoriaClinica.Location = new Point(556, 438);
+            btnEditarHistoriaClinica.Location = new Point(547, 430);
             btnEditarHistoriaClinica.Name = "btnEditarHistoriaClinica";
             btnEditarHistoriaClinica.Size = new Size(134, 30);
             btnEditarHistoriaClinica.TabIndex = 16;
@@ -617,16 +631,16 @@
             // 
             // txtHistoriaClinica
             // 
-            txtHistoriaClinica.Location = new Point(493, 136);
+            txtHistoriaClinica.Location = new Point(574, 136);
             txtHistoriaClinica.Multiline = true;
             txtHistoriaClinica.Name = "txtHistoriaClinica";
-            txtHistoriaClinica.Size = new Size(269, 217);
+            txtHistoriaClinica.Size = new Size(227, 217);
             txtHistoriaClinica.TabIndex = 14;
             // 
             // txtBuscarDNIHistoriaClinica
             // 
             txtBuscarDNIHistoriaClinica.ForeColor = SystemColors.WindowFrame;
-            txtBuscarDNIHistoriaClinica.Location = new Point(462, 391);
+            txtBuscarDNIHistoriaClinica.Location = new Point(531, 391);
             txtBuscarDNIHistoriaClinica.Name = "txtBuscarDNIHistoriaClinica";
             txtBuscarDNIHistoriaClinica.Size = new Size(150, 23);
             txtBuscarDNIHistoriaClinica.TabIndex = 13;
@@ -645,9 +659,9 @@
             // 
             // btnBuscarPaciente
             // 
-            btnBuscarPaciente.Location = new Point(628, 385);
+            btnBuscarPaciente.Location = new Point(702, 387);
             btnBuscarPaciente.Name = "btnBuscarPaciente";
-            btnBuscarPaciente.Size = new Size(148, 32);
+            btnBuscarPaciente.Size = new Size(114, 32);
             btnBuscarPaciente.TabIndex = 10;
             btnBuscarPaciente.Text = "Buscar";
             btnBuscarPaciente.UseVisualStyleBackColor = true;
@@ -657,7 +671,7 @@
             // 
             lblBuscarHistoriaClinica.AutoSize = true;
             lblBuscarHistoriaClinica.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point);
-            lblBuscarHistoriaClinica.Location = new Point(556, 361);
+            lblBuscarHistoriaClinica.Location = new Point(607, 356);
             lblBuscarHistoriaClinica.Name = "lblBuscarHistoriaClinica";
             lblBuscarHistoriaClinica.Size = new Size(180, 21);
             lblBuscarHistoriaClinica.TabIndex = 8;
@@ -667,7 +681,7 @@
             // 
             lblHistoriaClinica.AutoSize = true;
             lblHistoriaClinica.Font = new Font("Segoe UI", 15.75F, FontStyle.Bold, GraphicsUnit.Point);
-            lblHistoriaClinica.Location = new Point(556, 89);
+            lblHistoriaClinica.Location = new Point(608, 89);
             lblHistoriaClinica.Name = "lblHistoriaClinica";
             lblHistoriaClinica.Size = new Size(161, 30);
             lblHistoriaClinica.TabIndex = 7;
@@ -682,9 +696,29 @@
             dgvPacientesEnEspera.Location = new Point(6, 136);
             dgvPacientesEnEspera.Name = "dgvPacientesEnEspera";
             dgvPacientesEnEspera.RowTemplate.Height = 25;
-            dgvPacientesEnEspera.Size = new Size(453, 217);
+            dgvPacientesEnEspera.Size = new Size(544, 217);
             dgvPacientesEnEspera.TabIndex = 6;
             dgvPacientesEnEspera.CellContentClick += dataGridView2_CellContentClick;
+            // 
+            // cAtencionMedicaPaciente
+            // 
+            cAtencionMedicaPaciente.HeaderText = "Paciente";
+            cAtencionMedicaPaciente.Name = "cAtencionMedicaPaciente";
+            // 
+            // cAtencionMedicaDNI
+            // 
+            cAtencionMedicaDNI.HeaderText = "DNI";
+            cAtencionMedicaDNI.Name = "cAtencionMedicaDNI";
+            // 
+            // cAtencionMedicaHoraAcreditacion
+            // 
+            cAtencionMedicaHoraAcreditacion.HeaderText = "Hora Acreditación";
+            cAtencionMedicaHoraAcreditacion.Name = "cAtencionMedicaHoraAcreditacion";
+            // 
+            // cAtencionMedicaObraSocial
+            // 
+            cAtencionMedicaObraSocial.HeaderText = "Obra Social";
+            cAtencionMedicaObraSocial.Name = "cAtencionMedicaObraSocial";
             // 
             // lblPacientes
             // 
@@ -717,7 +751,7 @@
             tabPage5.Controls.Add(label1);
             tabPage5.Location = new Point(4, 24);
             tabPage5.Name = "tabPage5";
-            tabPage5.Size = new Size(782, 511);
+            tabPage5.Size = new Size(822, 532);
             tabPage5.TabIndex = 4;
             tabPage5.Text = "Liquidaciones";
             tabPage5.UseVisualStyleBackColor = true;
@@ -804,7 +838,7 @@
             // 
             // cLiquidacionesHonorariosMontoFinal
             // 
-            cLiquidacionesHonorariosMontoFinal.HeaderText = "Monto Total";
+            cLiquidacionesHonorariosMontoFinal.HeaderText = "Monto Total $";
             cLiquidacionesHonorariosMontoFinal.Name = "cLiquidacionesHonorariosMontoFinal";
             // 
             // label1
@@ -817,31 +851,11 @@
             label1.TabIndex = 7;
             label1.Text = "Liquidaciones de Honorarios";
             // 
-            // cAtencionMedicaPaciente
-            // 
-            cAtencionMedicaPaciente.HeaderText = "Paciente";
-            cAtencionMedicaPaciente.Name = "cAtencionMedicaPaciente";
-            // 
-            // cAtencionMedicaDNI
-            // 
-            cAtencionMedicaDNI.HeaderText = "DNI";
-            cAtencionMedicaDNI.Name = "cAtencionMedicaDNI";
-            // 
-            // cAtencionMedicaHoraAcreditacion
-            // 
-            cAtencionMedicaHoraAcreditacion.HeaderText = "Hora Acreditación";
-            cAtencionMedicaHoraAcreditacion.Name = "cAtencionMedicaHoraAcreditacion";
-            // 
-            // cAtencionMedicaObraSocial
-            // 
-            cAtencionMedicaObraSocial.HeaderText = "Obra Social";
-            cAtencionMedicaObraSocial.Name = "cAtencionMedicaObraSocial";
-            // 
             // frmPrincipal
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(806, 563);
+            ClientSize = new Size(853, 595);
             Controls.Add(tcMenuPrincipal);
             Name = "frmPrincipal";
             StartPosition = FormStartPosition.CenterScreen;
@@ -939,15 +953,16 @@
         private Label lblAnio;
         private ComboBox comboBoxMonth;
         private ComboBox comboBoxYear;
+        private DataGridViewTextBoxColumn cAtencionMedicaPaciente;
+        private DataGridViewTextBoxColumn cAtencionMedicaDNI;
+        private DataGridViewTextBoxColumn cAtencionMedicaHoraAcreditacion;
+        private DataGridViewTextBoxColumn cAtencionMedicaObraSocial;
+        private Button btnReload;
         private DataGridViewTextBoxColumn cLiquidacionesHonorariosID;
         private DataGridViewTextBoxColumn cLiquidacionesHonorariosProfesional;
         private DataGridViewTextBoxColumn cLiquidacionesHonorariosFechaInicio;
         private DataGridViewTextBoxColumn cLiquidacionesHonorariosFechaFin;
         private DataGridViewTextBoxColumn cLiquidacionesHonorariosNumeroDePacientes;
         private DataGridViewTextBoxColumn cLiquidacionesHonorariosMontoFinal;
-        private DataGridViewTextBoxColumn cAtencionMedicaPaciente;
-        private DataGridViewTextBoxColumn cAtencionMedicaDNI;
-        private DataGridViewTextBoxColumn cAtencionMedicaHoraAcreditacion;
-        private DataGridViewTextBoxColumn cAtencionMedicaObraSocial;
     }
 }

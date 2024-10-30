@@ -3,28 +3,28 @@
   "WorkspaceRootPath": "C:\\1_PROJECTS\\Clinica-SePrice-CE\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{78A3FBA9-6EC1-4E02-9A86-DE2EF10B36E7}|Cl\u00EDnica SePrice CE\\Cl\u00EDnica SePrice CE.csproj|c:\\1_projects\\clinica-seprice-ce\\cl\u00EDnica seprice ce\\frmprincipal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{78A3FBA9-6EC1-4E02-9A86-DE2EF10B36E7}|Cl\u00EDnica SePrice CE\\Cl\u00EDnica SePrice CE.csproj|solutionrelative:cl\u00EDnica seprice ce\\frmprincipal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{78A3FBA9-6EC1-4E02-9A86-DE2EF10B36E7}|Cl\u00EDnica SePrice CE\\Cl\u00EDnica SePrice CE.csproj|C:\\1_PROJECTS\\Clinica-SePrice-CE\\cl\u00EDnica seprice ce\\frmprincipal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{78A3FBA9-6EC1-4E02-9A86-DE2EF10B36E7}|Cl\u00EDnica SePrice CE\\Cl\u00EDnica SePrice CE.csproj|solutionrelative:cl\u00EDnica seprice ce\\frmprincipal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+      "AbsoluteMoniker": "D:0:0:{78A3FBA9-6EC1-4E02-9A86-DE2EF10B36E7}|Cl\u00EDnica SePrice CE\\Cl\u00EDnica SePrice CE.csproj|c:\\1_projects\\clinica-seprice-ce\\cl\u00EDnica seprice ce\\frmlogin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{78A3FBA9-6EC1-4E02-9A86-DE2EF10B36E7}|Cl\u00EDnica SePrice CE\\Cl\u00EDnica SePrice CE.csproj|solutionrelative:cl\u00EDnica seprice ce\\frmlogin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{78A3FBA9-6EC1-4E02-9A86-DE2EF10B36E7}|Cl\u00EDnica SePrice CE\\Cl\u00EDnica SePrice CE.csproj|C:\\1_PROJECTS\\Clinica-SePrice-CE\\cl\u00EDnica seprice ce\\frmlogin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
       "RelativeMoniker": "D:0:0:{78A3FBA9-6EC1-4E02-9A86-DE2EF10B36E7}|Cl\u00EDnica SePrice CE\\Cl\u00EDnica SePrice CE.csproj|solutionrelative:cl\u00EDnica seprice ce\\frmlogin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{78A3FBA9-6EC1-4E02-9A86-DE2EF10B36E7}|Cl\u00EDnica SePrice CE\\Cl\u00EDnica SePrice CE.csproj|c:\\1_projects\\clinica-seprice-ce\\cl\u00EDnica seprice ce\\frmprincipal.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{78A3FBA9-6EC1-4E02-9A86-DE2EF10B36E7}|Cl\u00EDnica SePrice CE\\Cl\u00EDnica SePrice CE.csproj|solutionrelative:cl\u00EDnica seprice ce\\frmprincipal.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{78A3FBA9-6EC1-4E02-9A86-DE2EF10B36E7}|Cl\u00EDnica SePrice CE\\Cl\u00EDnica SePrice CE.csproj|c:\\1_projects\\clinica-seprice-ce\\cl\u00EDnica seprice ce\\frmlogin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{78A3FBA9-6EC1-4E02-9A86-DE2EF10B36E7}|Cl\u00EDnica SePrice CE\\Cl\u00EDnica SePrice CE.csproj|solutionrelative:cl\u00EDnica seprice ce\\frmlogin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{78A3FBA9-6EC1-4E02-9A86-DE2EF10B36E7}|Cl\u00EDnica SePrice CE\\Cl\u00EDnica SePrice CE.csproj|C:\\1_PROJECTS\\Clinica-SePrice-CE\\cl\u00EDnica seprice ce\\frmprincipal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{78A3FBA9-6EC1-4E02-9A86-DE2EF10B36E7}|Cl\u00EDnica SePrice CE\\Cl\u00EDnica SePrice CE.csproj|solutionrelative:cl\u00EDnica seprice ce\\frmprincipal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
       "AbsoluteMoniker": "D:0:0:{78A3FBA9-6EC1-4E02-9A86-DE2EF10B36E7}|Cl\u00EDnica SePrice CE\\Cl\u00EDnica SePrice CE.csproj|c:\\1_projects\\clinica-seprice-ce\\cl\u00EDnica seprice ce\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{78A3FBA9-6EC1-4E02-9A86-DE2EF10B36E7}|Cl\u00EDnica SePrice CE\\Cl\u00EDnica SePrice CE.csproj|solutionrelative:cl\u00EDnica seprice ce\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{78A3FBA9-6EC1-4E02-9A86-DE2EF10B36E7}|Cl\u00EDnica SePrice CE\\Cl\u00EDnica SePrice CE.csproj|c:\\1_projects\\clinica-seprice-ce\\cl\u00EDnica seprice ce\\frmprincipal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{78A3FBA9-6EC1-4E02-9A86-DE2EF10B36E7}|Cl\u00EDnica SePrice CE\\Cl\u00EDnica SePrice CE.csproj|solutionrelative:cl\u00EDnica seprice ce\\frmprincipal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{78A3FBA9-6EC1-4E02-9A86-DE2EF10B36E7}|Cl\u00EDnica SePrice CE\\Cl\u00EDnica SePrice CE.csproj|c:\\1_projects\\clinica-seprice-ce\\cl\u00EDnica seprice ce\\frmprincipal.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{78A3FBA9-6EC1-4E02-9A86-DE2EF10B36E7}|Cl\u00EDnica SePrice CE\\Cl\u00EDnica SePrice CE.csproj|solutionrelative:cl\u00EDnica seprice ce\\frmprincipal.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{78A3FBA9-6EC1-4E02-9A86-DE2EF10B36E7}|Cl\u00EDnica SePrice CE\\Cl\u00EDnica SePrice CE.csproj|c:\\1_projects\\clinica-seprice-ce\\cl\u00EDnica seprice ce\\datos\\conexion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -38,7 +38,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 5,
           "Children": [
             {
               "$type": "Bookmark",
@@ -46,20 +46,20 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 4,
               "Title": "frmPrincipal.cs",
               "DocumentMoniker": "C:\\1_PROJECTS\\Clinica-SePrice-CE\\Cl\u00EDnica SePrice CE\\frmPrincipal.cs",
               "RelativeDocumentMoniker": "Cl\u00EDnica SePrice CE\\frmPrincipal.cs",
               "ToolTip": "C:\\1_PROJECTS\\Clinica-SePrice-CE\\Cl\u00EDnica SePrice CE\\frmPrincipal.cs",
               "RelativeToolTip": "Cl\u00EDnica SePrice CE\\frmPrincipal.cs",
-              "ViewState": "AgIAAIICAAAAAAAAAAAwwI8CAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAJEBAAAAAAAAAAAcwKYBAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2024-10-26T20:44:05.253Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "frmPrincipal.cs [Design]",
               "DocumentMoniker": "C:\\1_PROJECTS\\Clinica-SePrice-CE\\Cl\u00EDnica SePrice CE\\frmPrincipal.cs",
               "RelativeDocumentMoniker": "Cl\u00EDnica SePrice CE\\frmPrincipal.cs",
@@ -71,7 +71,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 1,
               "Title": "frmLogin.cs [Design]",
               "DocumentMoniker": "C:\\1_PROJECTS\\Clinica-SePrice-CE\\Cl\u00EDnica SePrice CE\\frmLogin.cs",
               "RelativeDocumentMoniker": "Cl\u00EDnica SePrice CE\\frmLogin.cs",
@@ -83,7 +83,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 3,
               "Title": "Program.cs",
               "DocumentMoniker": "C:\\1_PROJECTS\\Clinica-SePrice-CE\\Cl\u00EDnica SePrice CE\\Program.cs",
               "RelativeDocumentMoniker": "Cl\u00EDnica SePrice CE\\Program.cs",
@@ -91,23 +91,25 @@
               "RelativeToolTip": "Cl\u00EDnica SePrice CE\\Program.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-10-26T23:28:30.86Z"
+              "WhenOpened": "2024-10-26T23:28:30.86Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 0,
               "Title": "frmLogin.cs",
               "DocumentMoniker": "C:\\1_PROJECTS\\Clinica-SePrice-CE\\Cl\u00EDnica SePrice CE\\frmLogin.cs",
               "RelativeDocumentMoniker": "Cl\u00EDnica SePrice CE\\frmLogin.cs",
               "ToolTip": "C:\\1_PROJECTS\\Clinica-SePrice-CE\\Cl\u00EDnica SePrice CE\\frmLogin.cs",
               "RelativeToolTip": "Cl\u00EDnica SePrice CE\\frmLogin.cs",
-              "ViewState": "AgIAADIAAAAAAAAAAAAhwDgAAABIAAAAAAAAAA==",
+              "ViewState": "AgIAACcAAAAAAAAAAAAgwDIAAAAeAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-10-26T22:29:59.749Z"
+              "WhenOpened": "2024-10-26T22:29:59.749Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 5,
               "Title": "frmPrincipal.Designer.cs",
               "DocumentMoniker": "C:\\1_PROJECTS\\Clinica-SePrice-CE\\Cl\u00EDnica SePrice CE\\frmPrincipal.Designer.cs",
               "RelativeDocumentMoniker": "Cl\u00EDnica SePrice CE\\frmPrincipal.Designer.cs",

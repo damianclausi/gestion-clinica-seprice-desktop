@@ -14,7 +14,7 @@ namespace Clínica_SePrice_CE
 
         private void frmPrincipal_Load(object sender, EventArgs e)
         {
-            //AGENDAR TURNO
+            // AGENDAR TURNO
             LoadPacientes();
             LoadEspecialidades();
             LoadMetodosReserva();
@@ -28,9 +28,23 @@ namespace Clínica_SePrice_CE
             // Si ya asociaste el evento Click en el Diseñador, no es necesario asociarlo aquí
             // btnAgendarTurno.Click += btnAgendarTurno_Click;
 
-
-            //CANCELAR TURNO
+            // CARGAR TURNO
             CargarTurnos();
+
+            // Seleccionar la primera especialidad por defecto y cargar los datos asociados
+            if (cbEspecialidad.Items.Count > 0)
+            {
+                cbEspecialidad.SelectedIndex = 0;
+                int idEspecialidad = ((KeyValuePair<int, string>)cbEspecialidad.SelectedItem).Key;
+                LoadProfesionales(idEspecialidad);
+
+                // Seleccionar el primer profesional si está disponible y cargar los horarios
+                if (cbProfesional.Items.Count > 0)
+                {
+                    cbProfesional.SelectedIndex = 0;
+                    LoadHorasDisponibles();
+                }
+            }
         }
 
         //INICIO PESTAÑA CANCELAR TURNO        
@@ -101,44 +115,44 @@ namespace Clínica_SePrice_CE
                                 string estadoActual = reader.GetString("estado");
                                 int idFranjaHoraria = reader.GetInt32("idFranjaHoraria");
 
-                                if (estadoActual == "Cancelado")
+                                // Solo permite cancelar si el estado es "Programado"
+                                if (estadoActual != "Programado")
                                 {
-                                    MessageBox.Show("El turno ya se encuentra cancelado.");
+                                    MessageBox.Show("Solo se pueden cancelar los turnos que están en estado 'Programado'.");
+                                    return;
                                 }
-                                else
+
+                                // Proceder a cancelar el turno y actualizar la franja horaria
+                                reader.Close(); // Cerrar el DataReader antes de ejecutar otra consulta
+
+                                // Iniciar una transacción para asegurar la integridad de los datos
+                                MySqlTransaction transaction = conexion.BeginTransaction();
+
+                                try
                                 {
-                                    // Proceder a cancelar el turno y actualizar la franja horaria
-                                    reader.Close(); // Cerrar el DataReader antes de ejecutar otra consulta
+                                    // Actualizar el estado del turno a 'Cancelado'
+                                    string queryCancelarTurno = "UPDATE turnos SET estado = 'Cancelado' WHERE idTurno = @turnoId";
+                                    MySqlCommand cmdCancelarTurno = new MySqlCommand(queryCancelarTurno, conexion, transaction);
+                                    cmdCancelarTurno.Parameters.AddWithValue("@turnoId", turnoId);
+                                    cmdCancelarTurno.ExecuteNonQuery();
 
-                                    // Iniciar una transacción para asegurar la integridad de los datos
-                                    MySqlTransaction transaction = conexion.BeginTransaction();
+                                    // Actualizar la franja horaria para que esté disponible
+                                    string queryActualizarFranja = "UPDATE franjas_horarias SET estaReservado = FALSE WHERE idFranjaHoraria = @idFranjaHoraria";
+                                    MySqlCommand cmdActualizarFranja = new MySqlCommand(queryActualizarFranja, conexion, transaction);
+                                    cmdActualizarFranja.Parameters.AddWithValue("@idFranjaHoraria", idFranjaHoraria);
+                                    cmdActualizarFranja.ExecuteNonQuery();
 
-                                    try
-                                    {
-                                        // Actualizar el estado del turno a 'Cancelado'
-                                        string queryCancelarTurno = "UPDATE turnos SET estado = 'Cancelado' WHERE idTurno = @turnoId";
-                                        MySqlCommand cmdCancelarTurno = new MySqlCommand(queryCancelarTurno, conexion, transaction);
-                                        cmdCancelarTurno.Parameters.AddWithValue("@turnoId", turnoId);
-                                        cmdCancelarTurno.ExecuteNonQuery();
+                                    // Confirmar la transacción
+                                    transaction.Commit();
 
-                                        // Actualizar la franja horaria para que esté disponible
-                                        string queryActualizarFranja = "UPDATE franjas_horarias SET estaReservado = FALSE WHERE idFranjaHoraria = @idFranjaHoraria";
-                                        MySqlCommand cmdActualizarFranja = new MySqlCommand(queryActualizarFranja, conexion, transaction);
-                                        cmdActualizarFranja.Parameters.AddWithValue("@idFranjaHoraria", idFranjaHoraria);
-                                        cmdActualizarFranja.ExecuteNonQuery();
-
-                                        // Confirmar la transacción
-                                        transaction.Commit();
-
-                                        MessageBox.Show("Turno cancelado exitosamente.");
-                                        CargarTurnos(); // Refresca el DataGridView
-                                    }
-                                    catch (Exception ex)
-                                    {
-                                        // Revertir la transacción en caso de error
-                                        transaction.Rollback();
-                                        MessageBox.Show("Error al cancelar el turno: " + ex.Message);
-                                    }
+                                    MessageBox.Show("Turno cancelado exitosamente.");
+                                    CargarTurnos(); // Refresca el DataGridView
+                                }
+                                catch (Exception ex)
+                                {
+                                    // Revertir la transacción en caso de error
+                                    transaction.Rollback();
+                                    MessageBox.Show("Error al cancelar el turno: " + ex.Message);
                                 }
                             }
                             else
@@ -342,51 +356,72 @@ namespace Clínica_SePrice_CE
                 int turnoId = Convert.ToInt32(cbTurnos.SelectedValue);
                 string metodoPago = cbMetodoPago.Text;
                 decimal monto = Convert.ToDecimal(txtMonto.Text);
+                DateTime horaAcreditacion = DateTime.Now; // Obtiene la hora actual del sistema
 
-                MySqlConnection conexion = Conexion.GetInstancia().CrearConexion();
-                conexion.Open();
-
-                // Verificar el estado actual del turno
-                string checkEstadoQuery = "SELECT estado FROM turnos WHERE idTurno = @turnoId";
-                MySqlCommand checkEstadoCommand = new MySqlCommand(checkEstadoQuery, conexion);
-                checkEstadoCommand.Parameters.AddWithValue("@turnoId", turnoId);
-                string estadoActual = checkEstadoCommand.ExecuteScalar()?.ToString();
-
-                if (estadoActual == "Acreditado")
+                using (MySqlConnection conexion = Conexion.GetInstancia().CrearConexion())
                 {
-                    MessageBox.Show("El turno ya está acreditado y no se puede pagar nuevamente.");
-                    conexion.Close();
-                    return;
+                    conexion.Open();
+
+                    // Verificar el estado actual del turno
+                    string checkEstadoQuery = "SELECT estado FROM turnos WHERE idTurno = @turnoId";
+                    MySqlCommand checkEstadoCommand = new MySqlCommand(checkEstadoQuery, conexion);
+                    checkEstadoCommand.Parameters.AddWithValue("@turnoId", turnoId);
+                    string estadoActual = checkEstadoCommand.ExecuteScalar()?.ToString();
+
+                    if (estadoActual == "Acreditado")
+                    {
+                        MessageBox.Show("El turno ya está acreditado y no se puede pagar nuevamente.");
+                        return;
+                    }
+
+                    // Iniciar una transacción para asegurar la integridad de los datos
+                    MySqlTransaction transaction = conexion.BeginTransaction();
+
+                    try
+                    {
+                        // Actualizar el estado del turno a "Acreditado" y registrar la hora de acreditación
+                        string updateTurnoQuery = @"
+                    UPDATE turnos 
+                    SET estado = 'Acreditado', 
+                        horaAcreditacion = @horaAcreditacion 
+                    WHERE idTurno = @turnoId";
+                        MySqlCommand updateTurnoCommand = new MySqlCommand(updateTurnoQuery, conexion, transaction);
+                        updateTurnoCommand.Parameters.AddWithValue("@turnoId", turnoId);
+                        updateTurnoCommand.Parameters.AddWithValue("@horaAcreditacion", horaAcreditacion);
+                        updateTurnoCommand.ExecuteNonQuery();
+
+                        // Insertar registro de pago en la tabla "pagos"
+                        string insertPagoQuery = @"
+                    INSERT INTO pagos (monto, fecha, metodo, estado, idPaciente, idTurno) 
+                    VALUES (@monto, CURDATE(), @metodoPago, 'Pagado', 
+                            (SELECT idPaciente FROM turnos WHERE idTurno = @turnoId), @turnoId)";
+                        MySqlCommand insertPagoCommand = new MySqlCommand(insertPagoQuery, conexion, transaction);
+                        insertPagoCommand.Parameters.AddWithValue("@turnoId", turnoId);
+                        insertPagoCommand.Parameters.AddWithValue("@metodoPago", metodoPago);
+                        insertPagoCommand.Parameters.AddWithValue("@monto", monto);
+                        insertPagoCommand.ExecuteNonQuery();
+
+                        // Confirmar la transacción
+                        transaction.Commit();
+
+                        MessageBox.Show("Turno acreditado y pago registrado exitosamente.");
+                        CargarTurnosAcreditar(); // Refresca el DataGridView
+                    }
+                    catch (Exception ex)
+                    {
+                        // Revertir la transacción en caso de error
+                        transaction.Rollback();
+                        MessageBox.Show("Error al acreditar el turno: " + ex.Message);
+                    }
                 }
-
-                // Actualizar el estado del turno a "Acreditado"
-                string updateTurnoQuery = "UPDATE turnos SET estado = 'Acreditado' WHERE idTurno = @turnoId";
-                MySqlCommand updateTurnoCommand = new MySqlCommand(updateTurnoQuery, conexion);
-                updateTurnoCommand.Parameters.AddWithValue("@turnoId", turnoId);
-                updateTurnoCommand.ExecuteNonQuery();
-
-                // Insertar registro de pago en la tabla "pagos"
-                string insertPagoQuery = @"
-            INSERT INTO pagos (monto, fecha, metodo, estado, idPaciente, idTurno) 
-            VALUES (@monto, CURDATE(), @metodoPago, 'Pagado', 
-                    (SELECT idPaciente FROM turnos WHERE idTurno = @turnoId), @turnoId)";
-                MySqlCommand insertPagoCommand = new MySqlCommand(insertPagoQuery, conexion);
-                insertPagoCommand.Parameters.AddWithValue("@turnoId", turnoId);
-                insertPagoCommand.Parameters.AddWithValue("@metodoPago", metodoPago);
-                insertPagoCommand.Parameters.AddWithValue("@monto", monto);
-                insertPagoCommand.ExecuteNonQuery();
-
-                conexion.Close();
-                MessageBox.Show("Turno acreditado y pago registrado exitosamente.");
-
-                // Refresca el DataGridView
-                CargarTurnosAcreditar();
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Error al acreditar el turno: " + ex.Message);
             }
         }
+
+
         private void Cancelar()
         {
             txtBuscarDNI.Clear();
@@ -1049,8 +1084,7 @@ namespace Clínica_SePrice_CE
             Dictionary<string, string> metodosReserva = new Dictionary<string, string>()
             {
                 { "Personal", "Personal" },
-                { "Telefónico", "Telefónico" },
-                { "Online", "Online" }
+                { "Telefónico", "Telefónico" }
             };
 
             cbMetodoReserva.DataSource = new BindingSource(metodosReserva, null);
@@ -1277,6 +1311,16 @@ namespace Clínica_SePrice_CE
         private void tabPage4_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void txtBuscarDNI_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnReload_Click(object sender, EventArgs e)
+        {
+            CargarTurnosAcreditar();
         }
     }
 }
