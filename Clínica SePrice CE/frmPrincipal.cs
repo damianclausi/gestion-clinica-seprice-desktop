@@ -124,6 +124,11 @@ namespace Clínica_SePrice_CE
 
 
         // Método para cargar pacientes en cbPaciente
+
+        
+
+
+
         private void LoadPacientes()
         {
             using (MySqlConnection conn = Conexion.GetInstancia().CrearConexion())
@@ -316,9 +321,102 @@ namespace Clínica_SePrice_CE
             AgendarTurno();
         }
 
+        private void ckbSobreturno_CheckedChanged(object sender, EventArgs e)
+        {
+            if (ckbSobreturno.Checked)
+            {
+                lblHoraSobreturno.Enabled = true;
+                cbSobreturno.Enabled = true;
+                lblHora.Enabled = false;
+                cbHora.Enabled = false;
+                CargarSobreturnos();
+            }
+            else
+            {
+                lblHoraSobreturno.Enabled = false;
+                cbSobreturno.Enabled = false;
+                lblHora.Enabled = true;
+                cbHora.Enabled = true;
+                btnAgendarTurno.Enabled = true;
+            }
+        }
+
+        private void CargarSobreturnos()
+        {
+            if (cbProfesional.SelectedItem == null)
+            {
+                MessageBox.Show("Seleccione un profesional.");
+                return;
+            }
+
+            int idProfesional = ((KeyValuePair<int, string>)cbProfesional.SelectedItem).Key;
+            DateTime fechaSeleccionada = dtpFecha.Value.Date;
+
+            using (MySqlConnection conn = Conexion.GetInstancia().CrearConexion())
+            {
+                // Verificar si sobreturnos están permitidos para la fecha seleccionada y el profesional
+                string checkSobreturnosQuery = "SELECT sobreturnosPermitidos FROM agendas WHERE fecha = @fechaSeleccionada AND idProfesionalMedico = @idProfesional";
+                MySqlCommand checkCmd = new MySqlCommand(checkSobreturnosQuery, conn);
+                checkCmd.Parameters.AddWithValue("@fechaSeleccionada", fechaSeleccionada);
+                checkCmd.Parameters.AddWithValue("@idProfesional", idProfesional);
+
+                conn.Open();
+                object result = checkCmd.ExecuteScalar();
+
+                if (result == null || !(bool)result)
+                {
+                    MessageBox.Show("No se puede dar más sobreturnos el día de la fecha.");
+                    cbSobreturno.Enabled = false; // Deshabilita el combo box
+                    btnAgendarTurno.Enabled = false;
+                    return;
+                }
+
+                // Cargar los sobreturnos permitidos
+                string query = @"
+            SELECT t.idTurno, CONCAT(fh.horaInicio, ' - ', fh.horaFin) AS Horario
+            FROM turnos t
+            JOIN franjas_horarias fh ON t.idFranjaHoraria = fh.idFranjaHoraria
+            WHERE t.estado = 'Programado' AND t.fecha = @fechaSeleccionada AND t.idProfesionalMedico = @idProfesional";
+
+                MySqlCommand cmd = new MySqlCommand(query, conn);
+                cmd.Parameters.AddWithValue("@fechaSeleccionada", fechaSeleccionada);
+                cmd.Parameters.AddWithValue("@idProfesional", idProfesional);
+
+                try
+                {
+                    MySqlDataReader reader = cmd.ExecuteReader();
+                    Dictionary<int, string> sobreturnos = new Dictionary<int, string>();
+                    while (reader.Read())
+                    {
+                        int idTurno = reader.GetInt32("idTurno");
+                        string horario = reader.GetString("Horario");
+                        sobreturnos.Add(idTurno, horario);
+                    }
+
+                    if (sobreturnos.Count == 0)
+                    {
+                        MessageBox.Show("No es posible agendar sobreturno.");
+                        cbSobreturno.Enabled = false; // Deshabilita el combo box si no hay horarios
+                    }
+                    else
+                    {
+                        cbSobreturno.DataSource = new BindingSource(sobreturnos, null);
+                        cbSobreturno.DisplayMember = "Value";
+                        cbSobreturno.ValueMember = "Key";
+                        cbSobreturno.Enabled = true; // Habilita el combo box si hay horarios
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error al cargar sobreturnos: " + ex.Message);
+                }
+            }
+        }
+
         private void AgendarTurno()
         {
-            if (cbPaciente.SelectedItem == null || cbProfesional.SelectedItem == null || cbHora.SelectedItem == null || cbMetodoReserva.SelectedItem == null)
+            if (cbPaciente.SelectedItem == null || cbProfesional.SelectedItem == null || cbMetodoReserva.SelectedItem == null ||
+                (!ckbSobreturno.Checked && cbHora.SelectedItem == null) || (ckbSobreturno.Checked && cbSobreturno.SelectedItem == null))
             {
                 MessageBox.Show("Por favor, complete todos los campos.");
                 return;
@@ -326,52 +424,54 @@ namespace Clínica_SePrice_CE
 
             int idPaciente = ((KeyValuePair<int, string>)cbPaciente.SelectedItem).Key;
             int idProfesional = ((KeyValuePair<int, string>)cbProfesional.SelectedItem).Key;
-            int idFranjaHoraria = ((KeyValuePair<int, string>)cbHora.SelectedItem).Key;
-            string metodoReserva = cbMetodoReserva.SelectedValue.ToString();
-            DateTime fechaSeleccionada = dtpFecha.Value.Date;
-
-            // Obtener detalles de la franja horaria seleccionada
+            int idFranjaHoraria;
             TimeSpan horaInicio;
-            using (MySqlConnection conn = Conexion.GetInstancia().CrearConexion())
-            {
-                string queryFranja = "SELECT horaInicio FROM franjas_horarias WHERE idFranjaHoraria = @idFranjaHoraria";
-                MySqlCommand cmdFranja = new MySqlCommand(queryFranja, conn);
-                cmdFranja.Parameters.AddWithValue("@idFranjaHoraria", idFranjaHoraria);
+            DateTime fechaSeleccionada = dtpFecha.Value.Date;
+            string metodoReserva = cbMetodoReserva.SelectedValue.ToString();
+            string estadoTurno = ckbSobreturno.Checked ? "Sobreturno" : "Programado";
 
-                try
-                {
-                    conn.Open();
-                    object result = cmdFranja.ExecuteScalar();
-                    if (result != null)
-                    {
-                        horaInicio = (TimeSpan)result;
-                    }
-                    else
-                    {
-                        MessageBox.Show("No se encontró la franja horaria seleccionada.");
-                        return;
-                    }
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show("Error al obtener la hora de inicio: " + ex.Message);
-                    return;
-                }
+            if (ckbSobreturno.Checked)
+            {
+                // Tomar la hora de cbSobreturno si está seleccionado como sobreturno
+                idFranjaHoraria = ((KeyValuePair<int, string>)cbSobreturno.SelectedItem).Key;
+                horaInicio = TimeSpan.Parse(((KeyValuePair<int, string>)cbSobreturno.SelectedItem).Value.Split('-')[0].Trim());
+            }
+            else
+            {
+                // Tomar la hora de cbHora si no es sobreturno
+                idFranjaHoraria = ((KeyValuePair<int, string>)cbHora.SelectedItem).Key;
+                horaInicio = TimeSpan.Parse(((KeyValuePair<int, string>)cbHora.SelectedItem).Value.Split('-')[0].Trim());
             }
 
             // Calcular 'horaAtencion' combinando la fecha y 'horaInicio'
             DateTime horaAtencion = fechaSeleccionada.Add(horaInicio);
 
-            // Insertar el turno en la tabla 'turnos' y actualizar 'franjas_horarias'
             using (MySqlConnection conn = Conexion.GetInstancia().CrearConexion())
             {
-                string insertTurno = @"
-                    INSERT INTO turnos (fecha, hora, estado, metodoReserva, modalidadPago, horaAcreditacion, tiempoEspera, horaAtencion, idPaciente, idProfesionalMedico, idFranjaHoraria)
-                    VALUES (@fecha, @hora, 'Programado', @metodoReserva, 'Por definir', NOW(), 0, @horaAtencion, @idPaciente, @idProfesionalMedico, @idFranjaHoraria);
-                    UPDATE franjas_horarias SET estaReservado = TRUE WHERE idFranjaHoraria = @idFranjaHoraria;";
+                conn.Open();
+
+                string insertTurno;
+                if (ckbSobreturno.Checked)
+                {
+                    // Solo insertar el turno con el estado "Sobreturno" y actualizar sobreturnosPermitidos en agenda
+                    insertTurno = @"
+                INSERT INTO turnos (fecha, hora, estado, metodoReserva, modalidadPago, horaAcreditacion, tiempoEspera, horaAtencion, idPaciente, idProfesionalMedico, idFranjaHoraria)
+                VALUES (@fecha, @hora, 'Sobreturno', @metodoReserva, 'Por definir', NOW(), 0, @horaAtencion, @idPaciente, @idProfesionalMedico, @idFranjaHoraria);
+                UPDATE agendas SET sobreturnosPermitidos = 0 WHERE fecha = @fecha AND idProfesionalMedico = @idProfesionalMedico;";
+                }
+                else
+                {
+                    // Insertar el turno como "Programado" y actualizar la franja horaria a reservada
+                    insertTurno = @"
+                INSERT INTO turnos (fecha, hora, estado, metodoReserva, modalidadPago, horaAcreditacion, tiempoEspera, horaAtencion, idPaciente, idProfesionalMedico, idFranjaHoraria)
+                VALUES (@fecha, @hora, 'Programado', @metodoReserva, 'Por definir', NOW(), 0, @horaAtencion, @idPaciente, @idProfesionalMedico, @idFranjaHoraria);
+                UPDATE franjas_horarias SET estaReservado = TRUE WHERE idFranjaHoraria = @idFranjaHoraria;";
+                }
+
                 MySqlCommand cmd = new MySqlCommand(insertTurno, conn);
                 cmd.Parameters.AddWithValue("@fecha", fechaSeleccionada);
                 cmd.Parameters.AddWithValue("@hora", horaInicio);
+                cmd.Parameters.AddWithValue("@estado", estadoTurno);
                 cmd.Parameters.AddWithValue("@metodoReserva", metodoReserva);
                 cmd.Parameters.AddWithValue("@horaAtencion", horaAtencion);
                 cmd.Parameters.AddWithValue("@idPaciente", idPaciente);
@@ -380,7 +480,6 @@ namespace Clínica_SePrice_CE
 
                 try
                 {
-                    conn.Open();
                     cmd.ExecuteNonQuery();
                     MessageBox.Show("Turno agendado correctamente.");
                     // Actualizar los horarios disponibles
@@ -392,6 +491,14 @@ namespace Clínica_SePrice_CE
                 }
             }
         }
+
+
+
+
+
+
+
+
 
 
         //FIN AGENDAR TURNO (PESTAÑA 1/5)
@@ -1235,7 +1342,7 @@ namespace Clínica_SePrice_CE
         }
 
 
-     
+
 
 
         private void txtBuscarDNIHistoriaClinica_Enter(object sender, EventArgs e)
@@ -1310,11 +1417,13 @@ namespace Clínica_SePrice_CE
             GenerarLiquidaciones();
 
         }
-            
+
 
         private void btnReload_Click(object sender, EventArgs e)
         {
             CargarTurnosAcreditar();
         }
+
+      
     }
 }

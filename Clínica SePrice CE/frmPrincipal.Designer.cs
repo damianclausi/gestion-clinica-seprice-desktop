@@ -30,6 +30,10 @@
         {
             tcMenuPrincipal = new TabControl();
             tabPage1 = new TabPage();
+            lblHoraSobreturno = new Label();
+            cbSobreturno = new ComboBox();
+            ckbSobreturno = new CheckBox();
+            lblSobreturno = new Label();
             btnAgendarTurno = new Button();
             cbMetodoReserva = new ComboBox();
             cbHora = new ComboBox();
@@ -139,6 +143,10 @@
             // 
             // tabPage1
             // 
+            tabPage1.Controls.Add(lblHoraSobreturno);
+            tabPage1.Controls.Add(cbSobreturno);
+            tabPage1.Controls.Add(ckbSobreturno);
+            tabPage1.Controls.Add(lblSobreturno);
             tabPage1.Controls.Add(btnAgendarTurno);
             tabPage1.Controls.Add(cbMetodoReserva);
             tabPage1.Controls.Add(cbHora);
@@ -160,10 +168,49 @@
             tabPage1.TabIndex = 0;
             tabPage1.Text = "Agendar Turno";
             tabPage1.UseVisualStyleBackColor = true;
+            
+            // 
+            // lblHoraSobreturno
+            // 
+            lblHoraSobreturno.AutoSize = true;
+            lblHoraSobreturno.Enabled = false;
+            lblHoraSobreturno.Location = new Point(315, 330);
+            lblHoraSobreturno.Name = "lblHoraSobreturno";
+            lblHoraSobreturno.Size = new Size(33, 15);
+            lblHoraSobreturno.TabIndex = 17;
+            lblHoraSobreturno.Text = "Hora";
+            // 
+            // cbSobreturno
+            // 
+            cbSobreturno.Enabled = false;
+            cbSobreturno.FormattingEnabled = true;
+            cbSobreturno.Location = new Point(315, 359);
+            cbSobreturno.Name = "cbSobreturno";
+            cbSobreturno.Size = new Size(121, 23);
+            cbSobreturno.TabIndex = 16;
+            // 
+            // ckbSobreturno
+            // 
+            ckbSobreturno.AutoSize = true;
+            ckbSobreturno.Location = new Point(421, 305);
+            ckbSobreturno.Name = "ckbSobreturno";
+            ckbSobreturno.Size = new Size(15, 14);
+            ckbSobreturno.TabIndex = 15;
+            ckbSobreturno.UseVisualStyleBackColor = true;
+            ckbSobreturno.CheckedChanged += ckbSobreturno_CheckedChanged;
+            // 
+            // lblSobreturno
+            // 
+            lblSobreturno.AutoSize = true;
+            lblSobreturno.Location = new Point(315, 304);
+            lblSobreturno.Name = "lblSobreturno";
+            lblSobreturno.Size = new Size(91, 15);
+            lblSobreturno.TabIndex = 14;
+            lblSobreturno.Text = "Con Sobreturno";
             // 
             // btnAgendarTurno
             // 
-            btnAgendarTurno.Location = new Point(326, 358);
+            btnAgendarTurno.Location = new Point(315, 413);
             btnAgendarTurno.Name = "btnAgendarTurno";
             btnAgendarTurno.Size = new Size(121, 43);
             btnAgendarTurno.TabIndex = 13;
@@ -174,7 +221,7 @@
             // cbMetodoReserva
             // 
             cbMetodoReserva.FormattingEnabled = true;
-            cbMetodoReserva.Location = new Point(568, 247);
+            cbMetodoReserva.Location = new Point(649, 247);
             cbMetodoReserva.Name = "cbMetodoReserva";
             cbMetodoReserva.Size = new Size(121, 23);
             cbMetodoReserva.TabIndex = 12;
@@ -182,14 +229,14 @@
             // cbHora
             // 
             cbHora.FormattingEnabled = true;
-            cbHora.Location = new Point(315, 244);
+            cbHora.Location = new Point(315, 255);
             cbHora.Name = "cbHora";
             cbHora.Size = new Size(121, 23);
             cbHora.TabIndex = 11;
             // 
             // dtpFecha
             // 
-            dtpFecha.Location = new Point(41, 244);
+            dtpFecha.Location = new Point(41, 255);
             dtpFecha.Name = "dtpFecha";
             dtpFecha.Size = new Size(200, 23);
             dtpFecha.TabIndex = 10;
@@ -197,7 +244,7 @@
             // lblHora
             // 
             lblHora.AutoSize = true;
-            lblHora.Location = new Point(315, 226);
+            lblHora.Location = new Point(315, 237);
             lblHora.Name = "lblHora";
             lblHora.Size = new Size(33, 15);
             lblHora.TabIndex = 9;
@@ -206,7 +253,7 @@
             // lblMetodoReserva
             // 
             lblMetodoReserva.AutoSize = true;
-            lblMetodoReserva.Location = new Point(568, 226);
+            lblMetodoReserva.Location = new Point(649, 226);
             lblMetodoReserva.Name = "lblMetodoReserva";
             lblMetodoReserva.Size = new Size(108, 15);
             lblMetodoReserva.TabIndex = 8;
@@ -215,7 +262,7 @@
             // lblFecha
             // 
             lblFecha.AutoSize = true;
-            lblFecha.Location = new Point(41, 226);
+            lblFecha.Location = new Point(41, 237);
             lblFecha.Name = "lblFecha";
             lblFecha.Size = new Size(38, 15);
             lblFecha.TabIndex = 7;
@@ -224,7 +271,7 @@
             // cbProfesional
             // 
             cbProfesional.FormattingEnabled = true;
-            cbProfesional.Location = new Point(568, 102);
+            cbProfesional.Location = new Point(649, 102);
             cbProfesional.Name = "cbProfesional";
             cbProfesional.Size = new Size(121, 23);
             cbProfesional.TabIndex = 6;
@@ -232,7 +279,7 @@
             // lblProfesional
             // 
             lblProfesional.AutoSize = true;
-            lblProfesional.Location = new Point(568, 84);
+            lblProfesional.Location = new Point(649, 84);
             lblProfesional.Name = "lblProfesional";
             lblProfesional.Size = new Size(66, 15);
             lblProfesional.TabIndex = 5;
@@ -291,7 +338,7 @@
             tabPage2.Location = new Point(4, 24);
             tabPage2.Name = "tabPage2";
             tabPage2.Padding = new Padding(3);
-            tabPage2.Size = new Size(822, 532);
+            tabPage2.Size = new Size(822, 518);
             tabPage2.TabIndex = 1;
             tabPage2.Text = "Cancelar Turno";
             tabPage2.UseVisualStyleBackColor = true;
@@ -382,7 +429,7 @@
             tabPage3.Location = new Point(4, 24);
             tabPage3.Name = "tabPage3";
             tabPage3.Padding = new Padding(3);
-            tabPage3.Size = new Size(822, 532);
+            tabPage3.Size = new Size(822, 518);
             tabPage3.TabIndex = 2;
             tabPage3.Text = "Acreditar Turno";
             tabPage3.UseVisualStyleBackColor = true;
@@ -471,7 +518,7 @@
             lblTurnosPaciente.AutoSize = true;
             lblTurnosPaciente.Location = new Point(29, 444);
             lblTurnosPaciente.Name = "lblTurnosPaciente";
-            lblTurnosPaciente.Size = new Size(161, 15);
+            lblTurnosPaciente.Size = new Size(162, 15);
             lblTurnosPaciente.TabIndex = 21;
             lblTurnosPaciente.Text = "Seleccionar Turno a Acreditar";
             // 
@@ -593,7 +640,7 @@
             tabPage4.Location = new Point(4, 24);
             tabPage4.Name = "tabPage4";
             tabPage4.Padding = new Padding(3);
-            tabPage4.Size = new Size(822, 532);
+            tabPage4.Size = new Size(822, 518);
             tabPage4.TabIndex = 3;
             tabPage4.Text = "Atencion Medica";
             tabPage4.UseVisualStyleBackColor = true;
@@ -746,7 +793,7 @@
             tabPage5.Controls.Add(label1);
             tabPage5.Location = new Point(4, 24);
             tabPage5.Name = "tabPage5";
-            tabPage5.Size = new Size(822, 532);
+            tabPage5.Size = new Size(822, 518);
             tabPage5.TabIndex = 4;
             tabPage5.Text = "Liquidaciones";
             tabPage5.UseVisualStyleBackColor = true;
@@ -851,7 +898,7 @@
             lblIngreso.AutoSize = true;
             lblIngreso.Location = new Point(665, 9);
             lblIngreso.Name = "lblIngreso";
-            lblIngreso.Size = new Size(173, 15);
+            lblIngreso.Size = new Size(174, 15);
             lblIngreso.TabIndex = 17;
             lblIngreso.Text = "USUARIO: UsuarioPrueba (Tipo)";
             // 
@@ -887,7 +934,7 @@
             PerformLayout();
         }
 
- 
+
 
         #endregion
         private TabControl tcMenuPrincipal;
@@ -973,5 +1020,9 @@
         private DataGridViewTextBoxColumn cLiquidacionesHonorariosNumeroDePacientes;
         private DataGridViewTextBoxColumn cLiquidacionesHonorariosMontoFinal;
         private Label lblIngreso;
+        private CheckBox ckbSobreturno;
+        private Label lblSobreturno;
+        private Label lblHoraSobreturno;
+        private ComboBox cbSobreturno;
     }
 }
