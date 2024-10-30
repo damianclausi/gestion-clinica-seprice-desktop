@@ -443,7 +443,6 @@ namespace Clínica_SePrice_CE
             }
         }
 
-
         private void btnAtenderPaciente_Click(object sender, EventArgs e)
         {
             try
@@ -457,40 +456,51 @@ namespace Clínica_SePrice_CE
                 int turnoId = Convert.ToInt32(cbPacientesEnEspera.SelectedValue);
 
                 // Actualizar el estado del turno a "Finalizado"
-                MySqlConnection conexion = Conexion.GetInstancia().CrearConexion();
-                string updateTurnoQuery = "UPDATE turnos SET estado = 'Finalizado' WHERE idTurno = @turnoId";
-                MySqlCommand updateTurnoCommand = new MySqlCommand(updateTurnoQuery, conexion);
-                updateTurnoCommand.Parameters.AddWithValue("@turnoId", turnoId);
-
-                conexion.Open();
-                updateTurnoCommand.ExecuteNonQuery();
-                conexion.Close();
-
-                // Remover el paciente de dgvPacientesEnEspera y cbPacientesEnEspera
-                foreach (DataGridViewRow row in dgvPacientesEnEspera.Rows)
+                using (MySqlConnection conexion = Conexion.GetInstancia().CrearConexion())
                 {
-                    if (Convert.ToInt32(row.Cells["idTurno"].Value) == turnoId)
+                    conexion.Open();
+
+                    string updateTurnoQuery = "UPDATE turnos SET estado = 'Finalizado' WHERE idTurno = @turnoId";
+                    MySqlCommand updateTurnoCommand = new MySqlCommand(updateTurnoQuery, conexion);
+                    updateTurnoCommand.Parameters.AddWithValue("@turnoId", turnoId);
+
+                    int rowsAffected = updateTurnoCommand.ExecuteNonQuery();
+                    conexion.Close();
+
+                    if (rowsAffected > 0)
                     {
-                        dgvPacientesEnEspera.Rows.Remove(row);
-                        break;
+                        // Remover el paciente de dgvPacientesEnEspera y cbPacientesEnEspera
+                        foreach (DataGridViewRow row in dgvPacientesEnEspera.Rows)
+                        {
+                            if (Convert.ToInt32(row.Cells["idTurno"].Value) == turnoId)
+                            {
+                                dgvPacientesEnEspera.Rows.Remove(row);
+                                break;
+                            }
+                        }
+
+                        // Actualizar el ComboBox
+                        DataTable dt = (DataTable)cbPacientesEnEspera.DataSource;
+                        DataRow[] rows = dt.Select("idTurno = " + turnoId);
+                        if (rows.Length > 0)
+                        {
+                            dt.Rows.Remove(rows[0]);
+                        }
+
+                        MessageBox.Show("El paciente ha sido atendido y su turno finalizado.");
+                    }
+                    else
+                    {
+                        MessageBox.Show("No se pudo actualizar el estado del turno.");
                     }
                 }
-
-                // Actualizar el ComboBox
-                DataTable dt = (DataTable)cbPacientesEnEspera.DataSource;
-                DataRow[] rows = dt.Select("idTurno = " + turnoId);
-                if (rows.Length > 0)
-                {
-                    dt.Rows.Remove(rows[0]);
-                }
-
-                MessageBox.Show("El paciente ha sido atendido y su turno finalizado.");
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Error al atender al paciente: " + ex.Message);
             }
         }
+
 
         private void BuscarHistoriaClinica()
         {
@@ -533,7 +543,7 @@ namespace Clínica_SePrice_CE
                 MessageBox.Show("Error al buscar la historia clínica: " + ex.Message);
             }
         }
-        
+
 
 
         private void btnBuscarPaciente_Click(object sender, EventArgs e)
@@ -628,32 +638,206 @@ namespace Clínica_SePrice_CE
         }
 
 
-
-
-
-
-
-
-
-
         //FIN PESTAÑA ATENCIÓN MEDICA
 
+        //INICIO PESTAÑA LIQUIDACIONES
+
+
+        // Evento para cuando cambia el año seleccionado en comboBoxYear
+        private void comboBoxYear_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (comboBoxYear.SelectedItem != null)
+            {
+                int selectedYear = int.Parse(comboBoxYear.SelectedItem.ToString());
+                LlenarComboBoxMeses(selectedYear);
+            }
+        }
+
+        // Llenar comboBoxMonth con meses que tienen datos en el año seleccionado
+        private void LlenarComboBoxMeses(int year)
+        {
+            comboBoxMonth.Items.Clear(); // Limpiar el combo de meses antes de llenarlo
+
+            try
+            {
+                using (MySqlConnection conexion = Conexion.GetInstancia().CrearConexion())
+                {
+                    conexion.Open();
+
+                    // Cargar los meses que tienen datos de turnos finalizados para el año seleccionado
+                    string query = @"
+            SELECT DISTINCT MONTH(t.fecha) AS Mes
+            FROM turnos t
+            JOIN profesionales_medicos pm ON t.idProfesionalMedico = pm.idProfesionalMedico
+            WHERE YEAR(t.fecha) = @year AND t.estado = 'Finalizado'
+            ORDER BY Mes";
+
+                    MySqlCommand cmd = new MySqlCommand(query, conexion);
+                    cmd.Parameters.AddWithValue("@year", year);
+
+                    MySqlDataReader readerMonth = cmd.ExecuteReader();
+                    while (readerMonth.Read())
+                    {
+                        int month = readerMonth.GetInt32("Mes");
+                        comboBoxMonth.Items.Add(month);
+                    }
+                    readerMonth.Close();
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al llenar el combo box de meses: " + ex.Message);
+            }
+        }
+
+        // Llenar comboBoxYear al entrar en la pestaña de liquidaciones
+        private void CargarLiquidaciones()
+        {
+            comboBoxYear.Items.Clear();
+            comboBoxMonth.Items.Clear();
+
+            try
+            {
+                dataGridViewLiquidaciones.Columns.Clear();
+                dataGridViewLiquidaciones.DataSource = null;
+
+                using (MySqlConnection conexion = Conexion.GetInstancia().CrearConexion())
+                {
+                    conexion.Open();
+
+                    // Llenar combo de años solo si hay registros de liquidaciones
+                    string query = @"
+                SELECT DISTINCT YEAR(fecha) AS Año 
+                FROM agendas 
+                WHERE EXISTS (
+                    SELECT 1 
+                    FROM turnos t 
+                    JOIN profesionales_medicos pm ON t.idProfesionalMedico = pm.idProfesionalMedico 
+                    WHERE t.fecha = agendas.fecha
+                )
+                ORDER BY Año";
+
+                    MySqlCommand cmdYear = new MySqlCommand(query, conexion);
+                    MySqlDataReader readerYear = cmdYear.ExecuteReader();
+                    while (readerYear.Read())
+                    {
+                        int year = readerYear.GetInt32("Año");
+                        comboBoxYear.Items.Add(year);
+                    }
+                    readerYear.Close();
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al llenar los combo boxes de años: " + ex.Message);
+            }
+        }
+
+        private void GenerarLiquidaciones()
+        {
+            if (comboBoxYear.SelectedItem == null || comboBoxMonth.SelectedItem == null)
+            {
+                MessageBox.Show("Seleccione un año y un mes.");
+                return;
+            }
+
+            int year = int.Parse(comboBoxYear.SelectedItem.ToString());
+            int month = int.Parse(comboBoxMonth.SelectedItem.ToString());
+
+            // Calcular el primer día y el último día del mes
+            DateTime fechaInicio = new DateTime(year, month, 1);
+            DateTime fechaFin = fechaInicio.AddMonths(1).AddDays(-1); // Último día del mes
+
+            try
+            {
+                using (MySqlConnection conexion = Conexion.GetInstancia().CrearConexion())
+                {
+                    conexion.Open();
+
+                    string query = @"
+            SELECT pm.idProfesionalMedico AS ID, 
+                   CONCAT(pm.nombre, ' ', pm.apellido) AS Profesional,
+                   @fechaInicio AS FechaInicio,
+                   @fechaFin AS FechaFin,
+                   COUNT(t.idTurno) AS NumeroPacientes,
+                   COUNT(t.idTurno) * pm.tarifaPorConsulta AS MontoTotal
+            FROM agendas a
+            JOIN profesionales_medicos pm ON a.idProfesionalMedico = pm.idProfesionalMedico
+            JOIN turnos t ON t.idProfesionalMedico = pm.idProfesionalMedico AND t.fecha = a.fecha
+            JOIN pacientes p ON p.idPaciente = t.idPaciente
+            WHERE t.fecha BETWEEN @fechaInicio AND @fechaFin AND t.estado = 'Finalizado'
+            GROUP BY pm.idProfesionalMedico, pm.nombre, pm.apellido, pm.tarifaPorConsulta";
+
+                    MySqlCommand cmd = new MySqlCommand(query, conexion);
+                    cmd.Parameters.AddWithValue("@fechaInicio", fechaInicio);
+                    cmd.Parameters.AddWithValue("@fechaFin", fechaFin);
+
+                    MySqlDataAdapter adapter = new MySqlDataAdapter(cmd);
+                    DataTable dataTable = new DataTable();
+                    adapter.Fill(dataTable);
+
+                    // Mostrar resultados en el DataGridView
+                    dataGridViewLiquidaciones.DataSource = dataTable;
+
+                    // Limpiar los ComboBox después de generar las liquidaciones
+                    comboBoxYear.SelectedIndex = -1;
+                    comboBoxMonth.SelectedIndex = -1;
+
+                    // Calcular el monto total
+                    CalcularMontoTotal(dataTable);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al generar las liquidaciones: " + ex.Message);
+            }
+        }
+
+
+        private void CalcularMontoTotal(DataTable dataTable)
+        {
+            if (dataTable.Rows.Count > 0)
+            {
+                // Sumar el monto total de todas las filas
+                decimal total = dataTable.AsEnumerable()
+                                          .Sum(row => row.Field<decimal>("MontoTotal"));
+
+                // Crear una nueva fila para el total
+                DataRow totalRow = dataTable.NewRow();
+                totalRow["Profesional"] = "Total";
+                totalRow["MontoTotal"] = total;
+
+                // Agregar la fila al DataTable
+                dataTable.Rows.Add(totalRow);
+            }
+        }
 
 
 
-        public frmPrincipal()
+
+
+
+
+
+
+        public frmPrincipal(EventHandler tcMenuPrincipalEnter)
         {
             InitializeComponent();
+            comboBoxYear.SelectedIndexChanged += comboBoxYear_SelectedIndexChanged;
+
 
             // Asocia el evento Enter de la segunda pestaña al método de carga
-            tcMenuPrincipal.TabPages[1].Enter += new EventHandler(tcMenuPrincipal_Enter2);
+            tcMenuPrincipal.TabPages[1].Enter += new EventHandler(tcMenuPrincipal_Enter1);
 
             //Acreditar turno
             tcMenuPrincipal.TabPages[2].Enter += new EventHandler(tcMenuPrincipal_Enter2);
 
 
-            //Atención  Médica
             tcMenuPrincipal.TabPages[3].Enter += new EventHandler(tcMenuPrincipal_Enter3);
+
+            //Liquidación honorarios
+            tcMenuPrincipal.TabPages[4].Enter += new EventHandler(tcMenuPrincipal_Enter4);
+
 
 
             // No es necesario asociar el evento Load aquí si ya está asociado en el Diseñador
@@ -661,10 +845,28 @@ namespace Clínica_SePrice_CE
             this.FormClosed += frmPrincipal_FormClosed;
         }
 
-        private void tcMenuPrincipal_Enter3(object? sender, EventArgs e)
+        private void tcMenuPrincipal_Enter1(object sender, EventArgs e)
+        {
+            CargarTurnos();
+        }
+
+        private void tcMenuPrincipal_Enter2(object sender, EventArgs e)
+        {
+            CargarTurnosAcreditar();
+        }
+
+        private void tcMenuPrincipal_Enter3(object sender, EventArgs e)
         {
             CargarPacientesEnEspera();
+
         }
+
+        private void tcMenuPrincipal_Enter4(object? sender, EventArgs e)
+        {
+            CargarLiquidaciones();
+
+        }
+
 
         private void frmPrincipal_FormClosed(object? sender, FormClosedEventArgs e)
         {
@@ -954,15 +1156,7 @@ namespace Clínica_SePrice_CE
             CancelarTurno();
         }
 
-        private void tcMenuPrincipal_Enter(object sender, EventArgs e)
-        {
-            CargarTurnos();
-        }
 
-        private void tcMenuPrincipal_Enter2(object sender, EventArgs e)
-        {
-            CargarTurnosAcreditar();
-        }
 
         private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
@@ -1074,7 +1268,15 @@ namespace Clínica_SePrice_CE
             }
         }
 
-        
+        private void btnLiquidaciones_Click(object sender, EventArgs e)
+        {
+            GenerarLiquidaciones();
 
+        }
+
+        private void tabPage4_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

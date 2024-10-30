@@ -54,7 +54,7 @@ namespace Clínica_SePrice_CE
             {
                 // quiere decir que el resultado tiene 1 fila por lo que el usuario EXISTE
                 MessageBox.Show("Ingreso exitoso");
-                frmPrincipal Principal = new frmPrincipal();
+                frmPrincipal Principal = new frmPrincipal(tcMenuPrincipal_Enter2);
 
 
                 Principal.rol = Convert.ToString(tablaLogin.Rows[0][0]);
@@ -71,6 +71,12 @@ namespace Clínica_SePrice_CE
                 MessageBox.Show("Usuario y/o password incorrecto");
             }
         }
+
+        private void tcMenuPrincipal_Enter2(object? sender, EventArgs e)
+        {
+            throw new NotImplementedException();
+        }
+
         private void txtPass_KeyDown(object sender, KeyEventArgs e)
         {
 

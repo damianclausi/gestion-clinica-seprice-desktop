@@ -69,7 +69,7 @@
             // 
             // btnIngresar
             // 
-            btnIngresar.Location = new Point(155, 213);
+            btnIngresar.Location = new Point(181, 225);
             btnIngresar.Name = "btnIngresar";
             btnIngresar.Size = new Size(75, 23);
             btnIngresar.TabIndex = 10;
@@ -105,8 +105,8 @@
             Controls.Add(txtPass);
             Controls.Add(txtUsuario);
             Name = "frmLogin";
-            Text = "Login";            
-            Text = "Login";            
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Login";
             ((System.ComponentModel.ISupportInitialize)picLogin).EndInit();
             ResumeLayout(false);
             PerformLayout();

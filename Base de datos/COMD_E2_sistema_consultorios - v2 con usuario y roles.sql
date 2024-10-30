@@ -208,11 +208,11 @@ INSERT INTO turnos (fecha, hora, estado, metodoReserva, modalidadPago, horaAcred
 ('2023-10-12', '09:00:00', 'Programado', 'Personal', 'Obra Social', '2023-10-12 08:45:00', 15, '2023-10-12 09:00:00', 3, 3, 3),
 ('2023-10-13', '09:15:00', 'Programado', 'Telefónico', 'Particular', '2023-10-13 09:05:00', 10, '2023-10-13 09:15:00', 4, 4, 4),
 ('2023-10-14', '09:30:00', 'Programado', 'Personal', 'Obra Social', '2023-10-14 09:20:00', 10, '2023-10-14 09:30:00', 5, 5, 5),
-('2023-10-15', '09:45:00', 'Programado', 'Telefónico', 'Particular', '2023-10-15 09:35:00', 10, '2023-10-15 09:45:00', 6, 6, 6),
-('2023-10-16', '10:00:00', 'Programado', 'Personal', 'Obra Social', '2023-10-16 09:50:00', 10, '2023-10-16 10:00:00', 7, 7, 7),
-('2023-10-17', '10:00:00', 'Programado', 'Telefónico', 'Particular', '2023-10-17 09:55:00', 5, '2023-10-17 10:00:00', 8, 8, 8),
-('2023-10-18', '10:15:00', 'Programado', 'Personal', 'Obra Social', '2023-10-18 10:05:00', 10, '2023-10-18 10:15:00', 9, 9, 9),
-('2023-10-19', '10:30:00', 'Programado', 'Telefónico', 'Particular', '2023-10-19 10:20:00', 10, '2023-10-19 10:30:00', 10, 10, 10);
+('2023-10-15', '09:45:00', 'Finalizado', 'Telefónico', 'Particular', '2023-10-15 09:35:00', 10, '2023-10-15 09:45:00', 6, 6, 6),
+('2023-10-16', '10:00:00', 'Finalizado', 'Personal', 'Obra Social', '2023-10-16 09:50:00', 10, '2023-10-16 10:00:00', 7, 7, 7),
+('2023-10-17', '10:00:00', 'Finalizado', 'Telefónico', 'Particular', '2023-10-17 09:55:00', 5, '2023-10-17 10:00:00', 8, 8, 8),
+('2023-10-18', '10:15:00', 'Finalizado', 'Personal', 'Obra Social', '2023-10-18 10:05:00', 10, '2023-10-18 10:15:00', 9, 9, 9),
+('2023-10-19', '10:30:00', 'Finalizado', 'Telefónico', 'Particular', '2023-10-19 10:20:00', 10, '2023-10-19 10:30:00', 10, 10, 10);
 
 -- Inserción de datos en la tabla pagos
 INSERT INTO pagos (monto, fecha, metodo, estado,idPaciente, idTurno) VALUES
