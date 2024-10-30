@@ -304,7 +304,6 @@
             txtIdCancelarTurno.Size = new Size(141, 23);
             txtIdCancelarTurno.TabIndex = 4;
             txtIdCancelarTurno.Text = "Ingrese número de id";
-            txtIdCancelarTurno.TextChanged += txtIdCancelarTurno_TextChanged;
             txtIdCancelarTurno.Enter += txtIdCancelarTurno_Enter;
             // 
             // btnCancelarTurno
@@ -511,7 +510,6 @@
             txtBuscarDNI.Name = "txtBuscarDNI";
             txtBuscarDNI.Size = new Size(198, 23);
             txtBuscarDNI.TabIndex = 6;
-            txtBuscarDNI.TextChanged += txtBuscarDNI_TextChanged;
             // 
             // lblTituloBusqueda
             // 
@@ -532,7 +530,6 @@
             dgvAcreditarTurno.RowTemplate.Height = 25;
             dgvAcreditarTurno.Size = new Size(732, 280);
             dgvAcreditarTurno.TabIndex = 4;
-            dgvAcreditarTurno.CellContentClick += dataGridView1_CellContentClick;
             // 
             // cIdAcreditarTurno
             // 
@@ -600,7 +597,6 @@
             tabPage4.TabIndex = 3;
             tabPage4.Text = "Atencion Medica";
             tabPage4.UseVisualStyleBackColor = true;
-            tabPage4.Click += tabPage4_Click;
             // 
             // btnGuardarCambiosHistoriaClinica
             // 
@@ -687,7 +683,6 @@
             lblHistoriaClinica.Size = new Size(161, 30);
             lblHistoriaClinica.TabIndex = 7;
             lblHistoriaClinica.Text = "Historia Clínica";
-            lblHistoriaClinica.Click += lblBuscarPaciente_Click;
             // 
             // dgvPacientesEnEspera
             // 
@@ -699,7 +694,6 @@
             dgvPacientesEnEspera.RowTemplate.Height = 25;
             dgvPacientesEnEspera.Size = new Size(544, 217);
             dgvPacientesEnEspera.TabIndex = 6;
-            dgvPacientesEnEspera.CellContentClick += dataGridView2_CellContentClick;
             // 
             // cAtencionMedicaPaciente
             // 
@@ -892,6 +886,8 @@
             ResumeLayout(false);
             PerformLayout();
         }
+
+ 
 
         #endregion
         private TabControl tcMenuPrincipal;
