@@ -14,31 +14,45 @@ namespace Clínica_SePrice_CE
 
         private void frmPrincipal_Load(object sender, EventArgs e)
         {
-            // AGENDAR TURNO
+            lblIngreso.Text = "USUARIO: " + usuario + " " + "(" + rol + ")";
+
+            // Configurar pestañas según el rol del usuario
+            if (rol == "Administrador")
+            {
+                // Si el usuario es Administrador, remover la pestaña de Atención Médica
+                tcMenuPrincipal.TabPages.RemoveAt(3);
+            }
+            else if (rol == "Medico")
+            {
+                // Si el usuario es Médico, remover todas las pestañas excepto la de Atención Médica
+                for (int i = tcMenuPrincipal.TabPages.Count - 1; i >= 0; i--)
+                {
+                    if (i != 3)
+                    {
+                        tcMenuPrincipal.TabPages.RemoveAt(i);
+                    }
+                }
+            }
+
+            // Resto de tu código de inicialización...
             LoadPacientes();
             LoadEspecialidades();
             LoadMetodosReserva();
             ConfigureDateTimePicker();
 
-            // Asociar eventos
+            // Asociar eventos...
             cbEspecialidad.SelectedIndexChanged += cbEspecialidad_SelectedIndexChanged;
             cbProfesional.SelectedIndexChanged += cbProfesional_SelectedIndexChanged;
             dtpFecha.ValueChanged += dtpFecha_ValueChanged;
 
-            // Si ya asociaste el evento Click en el Diseñador, no es necesario asociarlo aquí
-            // btnAgendarTurno.Click += btnAgendarTurno_Click;
-
-            // CARGAR TURNO
             CargarTurnos();
 
-            // Seleccionar la primera especialidad por defecto y cargar los datos asociados
             if (cbEspecialidad.Items.Count > 0)
             {
                 cbEspecialidad.SelectedIndex = 0;
                 int idEspecialidad = ((KeyValuePair<int, string>)cbEspecialidad.SelectedItem).Key;
                 LoadProfesionales(idEspecialidad);
 
-                // Seleccionar el primer profesional si está disponible y cargar los horarios
                 if (cbProfesional.Items.Count > 0)
                 {
                     cbProfesional.SelectedIndex = 0;

@@ -40,20 +40,20 @@
             // lblInfo2
             // 
             lblInfo2.AutoSize = true;
-            lblInfo2.Location = new Point(181, 182);
+            lblInfo2.Location = new Point(139, 183);
             lblInfo2.Name = "lblInfo2";
-            lblInfo2.Size = new Size(204, 15);
+            lblInfo2.Size = new Size(281, 15);
             lblInfo2.TabIndex = 13;
-            lblInfo2.Text = "Usuario: admin  -  Contraseña: admin";
+            lblInfo2.Text = "Usuario administrador: admin  -  Contraseña: admin";
             // 
             // lblInfo
             // 
             lblInfo.AutoSize = true;
-            lblInfo.Location = new Point(181, 157);
+            lblInfo.Location = new Point(161, 157);
             lblInfo.Name = "lblInfo";
-            lblInfo.Size = new Size(206, 15);
+            lblInfo.Size = new Size(249, 15);
             lblInfo.TabIndex = 12;
-            lblInfo.Text = "Usuario: prueba  -  Contraseña:123456";
+            lblInfo.Text = "Usuario médico: prueba  -  Contraseña:123456";
             // 
             // picLogin
             // 
@@ -69,7 +69,7 @@
             // 
             // btnIngresar
             // 
-            btnIngresar.Location = new Point(181, 225);
+            btnIngresar.Location = new Point(202, 225);
             btnIngresar.Name = "btnIngresar";
             btnIngresar.Size = new Size(75, 23);
             btnIngresar.TabIndex = 10;
@@ -84,6 +84,7 @@
             txtPass.Size = new Size(137, 23);
             txtPass.TabIndex = 9;
             txtPass.Text = "CONTRASEÑA";
+            txtPass.KeyDown += txtPass_KeyDown;
             // 
             // txtUsuario
             // 

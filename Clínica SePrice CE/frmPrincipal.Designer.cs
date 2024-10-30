@@ -110,6 +110,7 @@
             cLiquidacionesHonorariosNumeroDePacientes = new DataGridViewTextBoxColumn();
             cLiquidacionesHonorariosMontoFinal = new DataGridViewTextBoxColumn();
             label1 = new Label();
+            lblIngreso = new Label();
             tcMenuPrincipal.SuspendLayout();
             tabPage1.SuspendLayout();
             tabPage2.SuspendLayout();
@@ -130,10 +131,10 @@
             tcMenuPrincipal.Controls.Add(tabPage3);
             tcMenuPrincipal.Controls.Add(tabPage4);
             tcMenuPrincipal.Controls.Add(tabPage5);
-            tcMenuPrincipal.Location = new Point(12, 22);
+            tcMenuPrincipal.Location = new Point(12, 36);
             tcMenuPrincipal.Name = "tcMenuPrincipal";
             tcMenuPrincipal.SelectedIndex = 0;
-            tcMenuPrincipal.Size = new Size(830, 560);
+            tcMenuPrincipal.Size = new Size(830, 546);
             tcMenuPrincipal.TabIndex = 16;
             // 
             // tabPage1
@@ -155,7 +156,7 @@
             tabPage1.Location = new Point(4, 24);
             tabPage1.Name = "tabPage1";
             tabPage1.Padding = new Padding(3);
-            tabPage1.Size = new Size(822, 532);
+            tabPage1.Size = new Size(822, 518);
             tabPage1.TabIndex = 0;
             tabPage1.Text = "Agendar Turno";
             tabPage1.UseVisualStyleBackColor = true;
@@ -851,11 +852,21 @@
             label1.TabIndex = 7;
             label1.Text = "Liquidaciones de Honorarios";
             // 
+            // lblIngreso
+            // 
+            lblIngreso.AutoSize = true;
+            lblIngreso.Location = new Point(665, 9);
+            lblIngreso.Name = "lblIngreso";
+            lblIngreso.Size = new Size(173, 15);
+            lblIngreso.TabIndex = 17;
+            lblIngreso.Text = "USUARIO: UsuarioPrueba (Tipo)";
+            // 
             // frmPrincipal
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(853, 595);
+            Controls.Add(lblIngreso);
             Controls.Add(tcMenuPrincipal);
             Name = "frmPrincipal";
             StartPosition = FormStartPosition.CenterScreen;
@@ -879,6 +890,7 @@
             tabPage5.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridViewLiquidaciones).EndInit();
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
@@ -964,5 +976,6 @@
         private DataGridViewTextBoxColumn cLiquidacionesHonorariosFechaFin;
         private DataGridViewTextBoxColumn cLiquidacionesHonorariosNumeroDePacientes;
         private DataGridViewTextBoxColumn cLiquidacionesHonorariosMontoFinal;
+        private Label lblIngreso;
     }
 }
