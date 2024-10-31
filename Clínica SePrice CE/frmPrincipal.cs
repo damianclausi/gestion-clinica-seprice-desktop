@@ -458,6 +458,8 @@ namespace Clínica_SePrice_CE
                 INSERT INTO turnos (fecha, hora, estado, metodoReserva, modalidadPago, horaAcreditacion, tiempoEspera, horaAtencion, idPaciente, idProfesionalMedico, idFranjaHoraria)
                 VALUES (@fecha, @hora, 'Sobreturno', @metodoReserva, 'Por definir', NOW(), 0, @horaAtencion, @idPaciente, @idProfesionalMedico, @idFranjaHoraria);
                 UPDATE agendas SET sobreturnosPermitidos = 0 WHERE fecha = @fecha AND idProfesionalMedico = @idProfesionalMedico;";
+                 btnAgendarTurno.Enabled = false;
+
                 }
                 else
                 {
@@ -561,8 +563,8 @@ namespace Clínica_SePrice_CE
                     {
                         conexion.Open();
 
-                        // Primero, verificar el estado actual del turno
-                        string queryEstado = "SELECT estado, idFranjaHoraria FROM turnos WHERE idTurno = @turnoId";
+                        // Verificar el estado actual del turno y obtener la franja horaria
+                        string queryEstado = "SELECT estado, idFranjaHoraria, fecha, idProfesionalMedico FROM turnos WHERE idTurno = @turnoId";
                         MySqlCommand commandEstado = new MySqlCommand(queryEstado, conexion);
                         commandEstado.Parameters.AddWithValue("@turnoId", turnoId);
 
@@ -572,15 +574,10 @@ namespace Clínica_SePrice_CE
                             {
                                 string estadoActual = reader.GetString("estado");
                                 int idFranjaHoraria = reader.GetInt32("idFranjaHoraria");
+                                DateTime fecha = reader.GetDateTime("fecha");
+                                int idProfesionalMedico = reader.GetInt32("idProfesionalMedico");
 
-                                // Solo permite cancelar si el estado es "Programado"
-                                if (estadoActual != "Programado")
-                                {
-                                    MessageBox.Show("Solo se pueden cancelar los turnos que están en estado 'Programado'.");
-                                    return;
-                                }
-
-                                // Proceder a cancelar el turno y actualizar la franja horaria
+                                // Proceder a cancelar el turno
                                 reader.Close(); // Cerrar el DataReader antes de ejecutar otra consulta
 
                                 // Iniciar una transacción para asegurar la integridad de los datos
@@ -594,15 +591,29 @@ namespace Clínica_SePrice_CE
                                     cmdCancelarTurno.Parameters.AddWithValue("@turnoId", turnoId);
                                     cmdCancelarTurno.ExecuteNonQuery();
 
-                                    // Actualizar la franja horaria para que esté disponible
-                                    string queryActualizarFranja = "UPDATE franjas_horarias SET estaReservado = FALSE WHERE idFranjaHoraria = @idFranjaHoraria";
-                                    MySqlCommand cmdActualizarFranja = new MySqlCommand(queryActualizarFranja, conexion, transaction);
-                                    cmdActualizarFranja.Parameters.AddWithValue("@idFranjaHoraria", idFranjaHoraria);
-                                    cmdActualizarFranja.ExecuteNonQuery();
+                                    if (estadoActual == "Sobreturno")
+                                    {
+                                        // Si es un sobreturno, actualizar 'sobreturnosPermitidos' en la tabla 'agendas'
+                                        string queryActualizarAgenda = @"
+                                    UPDATE agendas 
+                                    SET sobreturnosPermitidos = 1 
+                                    WHERE fecha = @fecha AND idProfesionalMedico = @idProfesionalMedico";
+                                        MySqlCommand cmdActualizarAgenda = new MySqlCommand(queryActualizarAgenda, conexion, transaction);
+                                        cmdActualizarAgenda.Parameters.AddWithValue("@fecha", fecha);
+                                        cmdActualizarAgenda.Parameters.AddWithValue("@idProfesionalMedico", idProfesionalMedico);
+                                        cmdActualizarAgenda.ExecuteNonQuery();
+                                    }
+                                    else
+                                    {
+                                        // Si no es sobreturno, actualizar 'estaReservado' en la franja horaria
+                                        string queryActualizarFranja = "UPDATE franjas_horarias SET estaReservado = FALSE WHERE idFranjaHoraria = @idFranjaHoraria";
+                                        MySqlCommand cmdActualizarFranja = new MySqlCommand(queryActualizarFranja, conexion, transaction);
+                                        cmdActualizarFranja.Parameters.AddWithValue("@idFranjaHoraria", idFranjaHoraria);
+                                        cmdActualizarFranja.ExecuteNonQuery();
+                                    }
 
                                     // Confirmar la transacción
                                     transaction.Commit();
-
                                     MessageBox.Show("Turno cancelado exitosamente.");
                                     CargarTurnos(); // Refresca el DataGridView
                                 }
@@ -630,6 +641,7 @@ namespace Clínica_SePrice_CE
                 MessageBox.Show("Error al cancelar el turno: " + ex.Message);
             }
         }
+
 
 
         //FIN PESTAÑA CANCELAR TURNO (PESTAÑA 2/5)
@@ -703,7 +715,7 @@ namespace Clínica_SePrice_CE
             JOIN 
                 profesionales_medicos pm ON t.idProfesionalMedico = pm.idProfesionalMedico
             WHERE 
-                p.documentoIdentidad = @dni AND t.estado = 'Programado'
+                p.documentoIdentidad = @dni AND (t.estado = 'Programado' ||  t.estado = 'Sobreturno')
             ORDER BY 
                 t.idTurno ASC";
 
