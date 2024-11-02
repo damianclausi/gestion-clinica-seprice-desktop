@@ -93,5 +93,10 @@ namespace Clínica_SePrice_CE
             Application.Exit();
         }
 
+        private void txtPass_TextChanged(object sender, EventArgs e)
+        {
+            // Cambia la propiedad UseSystemPasswordChar si el texto no es "CONTRASEÑA"
+            txtPass.UseSystemPasswordChar = txtPass.Text != "CONTRASEÑA" && !string.IsNullOrEmpty(txtPass.Text);
+        }
     }
 }

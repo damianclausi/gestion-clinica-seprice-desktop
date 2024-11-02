@@ -84,6 +84,7 @@
             txtPass.Size = new Size(137, 23);
             txtPass.TabIndex = 9;
             txtPass.Text = "CONTRASEÑA";
+            txtPass.TextChanged += txtPass_TextChanged;
             txtPass.KeyDown += txtPass_KeyDown;
             // 
             // txtUsuario
