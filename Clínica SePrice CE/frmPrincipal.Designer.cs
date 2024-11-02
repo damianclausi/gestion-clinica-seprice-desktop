@@ -115,6 +115,8 @@
             cLiquidacionesHonorariosMontoFinal = new DataGridViewTextBoxColumn();
             label1 = new Label();
             lblIngreso = new Label();
+            btnLogOut = new Button();
+            btnImprimirComprobante = new Button();
             tcMenuPrincipal.SuspendLayout();
             tabPage1.SuspendLayout();
             tabPage2.SuspendLayout();
@@ -168,7 +170,6 @@
             tabPage1.TabIndex = 0;
             tabPage1.Text = "Agendar Turno";
             tabPage1.UseVisualStyleBackColor = true;
-            
             // 
             // lblHoraSobreturno
             // 
@@ -784,6 +785,7 @@
             // 
             // tabPage5
             // 
+            tabPage5.Controls.Add(btnImprimirComprobante);
             tabPage5.Controls.Add(lblMes);
             tabPage5.Controls.Add(lblAnio);
             tabPage5.Controls.Add(comboBoxMonth);
@@ -902,11 +904,32 @@
             lblIngreso.TabIndex = 17;
             lblIngreso.Text = "USUARIO: UsuarioPrueba (Tipo)";
             // 
+            // btnLogOut
+            // 
+            btnLogOut.Location = new Point(740, 27);
+            btnLogOut.Name = "btnLogOut";
+            btnLogOut.Size = new Size(94, 29);
+            btnLogOut.TabIndex = 18;
+            btnLogOut.Text = "Log Out";
+            btnLogOut.UseVisualStyleBackColor = true;
+            btnLogOut.Click += btnSalir_Click;
+            // 
+            // btnImprimirComprobante
+            // 
+            btnImprimirComprobante.Location = new Point(289, 469);
+            btnImprimirComprobante.Name = "btnImprimirComprobante";
+            btnImprimirComprobante.Size = new Size(75, 23);
+            btnImprimirComprobante.TabIndex = 14;
+            btnImprimirComprobante.Text = "Imprimir";
+            btnImprimirComprobante.UseVisualStyleBackColor = true;
+            btnImprimirComprobante.Click += btnImprimirComprobante_Click;
+            // 
             // frmPrincipal
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(853, 595);
+            Controls.Add(btnLogOut);
             Controls.Add(lblIngreso);
             Controls.Add(tcMenuPrincipal);
             Name = "frmPrincipal";
@@ -1024,5 +1047,7 @@
         private Label lblSobreturno;
         private Label lblHoraSobreturno;
         private ComboBox cbSobreturno;
+        private Button btnLogOut;
+        private Button btnImprimirComprobante;
     }
 }

@@ -4,11 +4,86 @@ using System.Windows.Forms;
 using MySql.Data.MySqlClient;
 using Clínica_SePrice_CE.Datos;
 using System.Data; // Ajusta el namespace si es necesario
+using System.Drawing.Printing;
+
 
 namespace Clínica_SePrice_CE
 {
     public partial class frmPrincipal : Form
     {
+        //INICIO CODIGO DE IMPRESION
+        private PrintDocument printDocument = new PrintDocument();
+        private int currentRow;
+
+        private Bitmap dataGridViewBitmap;
+
+        private void btnImprimirComprobante_Click(object sender, EventArgs e)
+        {
+
+            if (dataGridViewLiquidaciones.Rows.Count == 0)
+            {
+                MessageBox.Show("No hay datos para imprimir.", "AVISO DEL SISTEMA", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            // Oculta el botón de impresión mientras se genera el documento
+            btnImprimirComprobante.Visible = false;
+
+            // Configura el documento de impresión
+            PrintDocument printDocument = new PrintDocument();
+            printDocument.PrintPage += new PrintPageEventHandler(printDocument_PrintPage);
+
+            // Lanza la impresión
+            printDocument.Print();
+
+            // Vuelve a mostrar el botón de impresión
+            btnImprimirComprobante.Visible = true;
+
+            MessageBox.Show("Operación exitosa", "AVISO DEL SISTEMA", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+
+        private Bitmap CapturarDataGridViewComoImagen(DataGridView dgv)
+        {
+            int originalHeight = dgv.Height;
+            dgv.Height = dgv.RowCount * dgv.RowTemplate.Height; // Expande para capturar todas las filas
+
+            Bitmap bitmap = new Bitmap(dgv.Width, dgv.Height);
+            dgv.DrawToBitmap(bitmap, new Rectangle(0, 0, dgv.Width, dgv.Height));
+
+            dgv.Height = originalHeight; // Restaura la altura original del DataGridView
+            return bitmap;
+        }
+
+
+        public frmPrincipal()
+        {
+            InitializeComponent();
+
+            // Asocia el evento PrintPage
+            printDocument.PrintPage += new PrintPageEventHandler(printDocument_PrintPage);
+        }
+
+        private void printDocument_PrintPage(object sender, PrintPageEventArgs e)
+        {
+            // Obtiene el tamaño del DataGridView para capturarlo en un Bitmap
+            int width = dataGridViewLiquidaciones.Width;
+            int height = dataGridViewLiquidaciones.Height;
+            Rectangle bounds = new Rectangle(0, 0, width, height);
+
+            // Captura el DataGridView en un Bitmap
+            Bitmap img = new Bitmap(width, height);
+            dataGridViewLiquidaciones.DrawToBitmap(img, bounds);
+
+            // Dibuja el Bitmap centrado en la página de impresión
+            Point printPosition = new Point(e.MarginBounds.Left, e.MarginBounds.Top);
+            e.Graphics.DrawImage(img, printPosition);
+        }
+
+        //FIN CODIGO DE IMPRESION
+
+
+
         //INICIO CONFIGURACIONES DE PESTEAÑAS Y MENU PRINCIPAL
 
 
@@ -18,7 +93,7 @@ namespace Clínica_SePrice_CE
         private void frmPrincipal_Load(object sender, EventArgs e)
 
         {
-            
+
             lblIngreso.Text = "USUARIO: " + usuario + " " + "(" + rol + ")";
 
             // Configurar pestañas según el rol del usuario
@@ -29,14 +104,19 @@ namespace Clínica_SePrice_CE
             }
             else if (rol == "Medico")
             {
-                // Si el usuario es Médico, remover todas las pestañas excepto la de Atención Médica
-                for (int i = tcMenuPrincipal.TabPages.Count - 1; i >= 0; i--)
-                {
-                    if (i != 3)
-                    {
-                        tcMenuPrincipal.TabPages.RemoveAt(i);
-                    }
-                }
+                tcMenuPrincipal.TabPages.RemoveAt(2);
+                tcMenuPrincipal.TabPages.RemoveAt(3);
+
+                /*
+                 // Si el usuario es Médico, remover todas las pestañas excepto la de Atención Médica
+                 for (int i = tcMenuPrincipal.TabPages.Count - 1; i >= 0; i--)
+                 {
+                     if (i != 3)
+                     {
+                         tcMenuPrincipal.TabPages.RemoveAt(i);
+                     }
+                 }
+                */
             }
 
             // Resto de tu código de inicialización...
@@ -127,7 +207,7 @@ namespace Clínica_SePrice_CE
 
         // Método para cargar pacientes en cbPaciente
 
-        
+
 
 
 
@@ -1501,6 +1581,13 @@ namespace Clínica_SePrice_CE
             CargarTurnosAcreditar();
         }
 
-      
+        private void btnSalir_Click(object sender, EventArgs e)
+        {
+            frmLogin loginForm = new frmLogin(); // Crea una instancia de frmLogin
+            loginForm.Show(); // Muestra el formulario de login
+            this.Hide(); // Oculta el formulario actual (frmPrincipal)
+        }
+
+       
     }
 }
