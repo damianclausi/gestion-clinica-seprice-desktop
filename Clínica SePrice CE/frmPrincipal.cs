@@ -578,8 +578,8 @@ namespace Clínica_SePrice_CE
                 {
                     // Inserta el turno con el estado adecuado (Sobreturno o Programado)
                     string insertTurno = @"
-                INSERT INTO turnos (fecha, hora, estado, metodoReserva, modalidadPago, horaAcreditacion, tiempoEspera, horaAtencion, idPaciente, idProfesionalMedico, idFranjaHoraria)
-                VALUES (@fecha, @hora, @estado, @metodoReserva, 'Por definir', NOW(), 0, @horaAtencion, @idPaciente, @idProfesionalMedico, @idFranjaHoraria)";
+                INSERT INTO turnos (fecha, hora, estado, metodoReserva, modalidadPago, horaAcreditacion, horaAtencion, idPaciente, idProfesionalMedico, idFranjaHoraria)
+                VALUES (@fecha, @hora, @estado, @metodoReserva, 'Por definir', NOW(), @horaAtencion, @idPaciente, @idProfesionalMedico, @idFranjaHoraria)";
                     MySqlCommand cmdTurno = new MySqlCommand(insertTurno, conn, transaction);
                     cmdTurno.Parameters.AddWithValue("@fecha", fechaSeleccionada);
                     cmdTurno.Parameters.AddWithValue("@hora", horaInicio);
@@ -709,7 +709,7 @@ namespace Clínica_SePrice_CE
                         conexion.Open();
 
                         // Verificar el estado actual del turno y obtener la franja horaria
-                        string queryEstado = "SELECT estado, idFranjaHoraria, fecha, idProfesionalMedico FROM turnos WHERE idTurno = @turnoId";
+                        string queryEstado = "SELECT estado, idFranjaHoraria FROM turnos WHERE idTurno = @turnoId";
                         MySqlCommand commandEstado = new MySqlCommand(queryEstado, conexion);
                         commandEstado.Parameters.AddWithValue("@turnoId", turnoId);
 
@@ -719,8 +719,6 @@ namespace Clínica_SePrice_CE
                             {
                                 string estadoActual = reader.GetString("estado");
                                 int idFranjaHoraria = reader.GetInt32("idFranjaHoraria");
-                                DateTime fecha = reader.GetDateTime("fecha");
-                                int idProfesionalMedico = reader.GetInt32("idProfesionalMedico");
 
                                 // Proceder a cancelar el turno
                                 reader.Close(); // Cerrar el DataReader antes de ejecutar otra consulta
@@ -738,15 +736,11 @@ namespace Clínica_SePrice_CE
 
                                     if (estadoActual == "Sobreturno")
                                     {
-                                        // Si es un sobreturno, actualizar 'sobreturnosPermitidos' en la tabla 'agendas'
-                                        string queryActualizarAgenda = @"
-                                    UPDATE agendas 
-                                    SET sobreturnosPermitidos = 1 
-                                    WHERE fecha = @fecha AND idProfesionalMedico = @idProfesionalMedico";
-                                        MySqlCommand cmdActualizarAgenda = new MySqlCommand(queryActualizarAgenda, conexion, transaction);
-                                        cmdActualizarAgenda.Parameters.AddWithValue("@fecha", fecha);
-                                        cmdActualizarAgenda.Parameters.AddWithValue("@idProfesionalMedico", idProfesionalMedico);
-                                        cmdActualizarAgenda.ExecuteNonQuery();
+                                        // Si es un sobreturno, actualizar 'sobreturnoDisponible' a 1 en la franja horaria correspondiente
+                                        string queryActualizarFranjaSobreturno = "UPDATE franjas_horarias SET sobreturnoDisponible = 1 WHERE idFranjaHoraria = @idFranjaHoraria";
+                                        MySqlCommand cmdActualizarFranjaSobreturno = new MySqlCommand(queryActualizarFranjaSobreturno, conexion, transaction);
+                                        cmdActualizarFranjaSobreturno.Parameters.AddWithValue("@idFranjaHoraria", idFranjaHoraria);
+                                        cmdActualizarFranjaSobreturno.ExecuteNonQuery();
                                     }
                                     else
                                     {
@@ -786,6 +780,8 @@ namespace Clínica_SePrice_CE
                 MessageBox.Show("Error al cancelar el turno: " + ex.Message);
             }
         }
+
+
 
 
 

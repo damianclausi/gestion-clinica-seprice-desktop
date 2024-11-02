@@ -63,8 +63,7 @@ CREATE TABLE profesionales_medicos (
 -- Creación de la tabla agendas
 CREATE TABLE agendas (
   idAgenda INT AUTO_INCREMENT PRIMARY KEY,
-  fecha DATE NOT NULL,
-  sobreturnosPermitidos BOOLEAN NOT NULL,
+  fecha DATE NOT NULL,  
   idProfesionalMedico INT NOT NULL,
   FOREIGN KEY (idProfesionalMedico) REFERENCES profesionales_medicos(idProfesionalMedico)
 );
@@ -88,8 +87,7 @@ CREATE TABLE turnos (
   estado VARCHAR(50) NOT NULL,
   metodoReserva VARCHAR(50) NOT NULL,
   modalidadPago VARCHAR(50) NOT NULL,
-  horaAcreditacion DATETIME NOT NULL,
-  tiempoEspera INT NOT NULL,
+  horaAcreditacion DATETIME NOT NULL,  
   horaAtencion DATETIME NOT NULL,
   idPaciente INT NOT NULL,
   idProfesionalMedico INT NOT NULL,
@@ -177,17 +175,17 @@ INSERT INTO profesionales_medicos (nombre, apellido, matricula, tarifaPorConsult
 ('Marta', 'Vega', 'MAT0123', 1000.00, 8);     -- Neurología
 
 -- Inserción de datos en la tabla agendas
-INSERT INTO agendas (fecha, sobreturnosPermitidos, idProfesionalMedico) VALUES
-('2023-10-10', TRUE, 1),
-('2023-10-11', TRUE, 2),
-('2023-10-12', TRUE, 3),
-('2023-10-13', TRUE, 4),
-('2023-10-14', TRUE, 5),
-('2023-10-15', TRUE, 6),
-('2023-10-16', TRUE, 7),
-('2023-10-17', TRUE, 8),
-('2023-10-18', TRUE, 9),
-('2023-10-19', TRUE, 10);
+INSERT INTO agendas (fecha, idProfesionalMedico) VALUES
+('2023-10-10',  1),
+('2023-10-11',  2),
+('2023-10-12',  3),
+('2023-10-13',  4),
+('2023-10-14',  5),
+('2023-10-15',  6),
+('2023-10-16',  7),
+('2023-10-17',  8),
+('2023-10-18',  9),
+('2023-10-19',  10);
 
 -- Inserción de datos en la tabla franjas_horarias
 INSERT INTO franjas_horarias (horaInicio, horaFin, estaReservado, idAgenda) VALUES
@@ -203,17 +201,17 @@ INSERT INTO franjas_horarias (horaInicio, horaFin, estaReservado, idAgenda) VALU
 ('10:30:00', '10:45:00', TRUE, 10); -- Neurología
 
 -- Inserción de datos en la tabla turnos
-INSERT INTO turnos (fecha, hora, estado, metodoReserva, modalidadPago, horaAcreditacion, tiempoEspera, horaAtencion, idPaciente, idProfesionalMedico, idFranjaHoraria) VALUES
-('2023-10-10', '09:00:00', 'Programado', 'Personal', 'Obra Social', '2023-10-10 08:50:00', 10, '2023-10-10 09:00:00', 1, 1, 1),
-('2023-10-11', '09:00:00', 'Programado', 'Telefónico', 'Particular', '2023-10-11 08:55:00', 5, '2023-10-11 09:00:00', 2, 2, 2),
-('2023-10-12', '09:00:00', 'Programado', 'Personal', 'Obra Social', '2023-10-12 08:45:00', 15, '2023-10-12 09:00:00', 3, 3, 3),
-('2023-10-13', '09:15:00', 'Programado', 'Telefónico', 'Particular', '2023-10-13 09:05:00', 10, '2023-10-13 09:15:00', 4, 4, 4),
-('2023-10-14', '09:30:00', 'Programado', 'Personal', 'Obra Social', '2023-10-14 09:20:00', 10, '2023-10-14 09:30:00', 5, 5, 5),
-('2023-10-15', '09:45:00', 'Finalizado', 'Telefónico', 'Particular', '2023-10-15 09:35:00', 10, '2023-10-15 09:45:00', 6, 6, 6),
-('2023-10-16', '10:00:00', 'Finalizado', 'Personal', 'Obra Social', '2023-10-16 09:50:00', 10, '2023-10-16 10:00:00', 7, 7, 7),
-('2023-10-17', '10:00:00', 'Finalizado', 'Telefónico', 'Particular', '2023-10-17 09:55:00', 5, '2023-10-17 10:00:00', 8, 8, 8),
-('2023-10-18', '10:15:00', 'Finalizado', 'Personal', 'Obra Social', '2023-10-18 10:05:00', 10, '2023-10-18 10:15:00', 9, 9, 9),
-('2023-10-19', '10:30:00', 'Finalizado', 'Telefónico', 'Particular', '2023-10-19 10:20:00', 10, '2023-10-19 10:30:00', 10, 10, 10);
+INSERT INTO turnos (fecha, hora, estado, metodoReserva, modalidadPago, horaAcreditacion, horaAtencion, idPaciente, idProfesionalMedico, idFranjaHoraria) VALUES
+('2023-10-10', '09:00:00', 'Programado', 'Personal', 'Obra Social', '2023-10-10 08:50:00', '2023-10-10 09:00:00', 1, 1, 1),
+('2023-10-11', '09:00:00', 'Programado', 'Telefónico', 'Particular', '2023-10-11 08:55:00', '2023-10-11 09:00:00', 2, 2, 2),
+('2023-10-12', '09:00:00', 'Programado', 'Personal', 'Obra Social', '2023-10-12 08:45:00', '2023-10-12 09:00:00', 3, 3, 3),
+('2023-10-13', '09:15:00', 'Programado', 'Telefónico', 'Particular', '2023-10-13 09:05:00', '2023-10-13 09:15:00', 4, 4, 4),
+('2023-10-14', '09:30:00', 'Programado', 'Personal', 'Obra Social', '2023-10-14 09:20:00', '2023-10-14 09:30:00', 5, 5, 5),
+('2023-10-15', '09:45:00', 'Finalizado', 'Telefónico', 'Particular', '2023-10-15 09:35:00', '2023-10-15 09:45:00', 6, 6, 6),
+('2023-10-16', '10:00:00', 'Finalizado', 'Personal', 'Obra Social', '2023-10-16 09:50:00', '2023-10-16 10:00:00', 7, 7, 7),
+('2023-10-17', '10:00:00', 'Finalizado', 'Telefónico', 'Particular', '2023-10-17 09:55:00', '2023-10-17 10:00:00', 8, 8, 8),
+('2023-10-18', '10:15:00', 'Finalizado', 'Personal', 'Obra Social', '2023-10-18 10:05:00', '2023-10-18 10:15:00', 9, 9, 9),
+('2023-10-19', '10:30:00', 'Finalizado', 'Telefónico', 'Particular', '2023-10-19 10:20:00', '2023-10-19 10:30:00', 10, 10, 10);
 
 -- Inserción de datos en la tabla pagos
 INSERT INTO pagos (monto, fecha, metodo, estado,idPaciente, idTurno) VALUES
@@ -327,9 +325,9 @@ BEGIN
     date_loop: WHILE date_counter < 30 DO
       SET currentDate = CURDATE() + INTERVAL date_counter DAY;
 
-      -- Insertar en agendas
-      INSERT INTO agendas (fecha, sobreturnosPermitidos, idProfesionalMedico)
-      VALUES (currentDate, TRUE, p_idProfesionalMedico);
+      -- Insertar en agendas sin el campo sobreturnosPermitidos
+      INSERT INTO agendas (fecha, idProfesionalMedico)
+      VALUES (currentDate, p_idProfesionalMedico);
 
       SET idAgenda = LAST_INSERT_ID();
 
@@ -358,7 +356,6 @@ BEGIN
 
   CLOSE professional_cursor;
 END //
-
 DELIMITER ;
 
 call  GenerarTurnosDisponibles();
