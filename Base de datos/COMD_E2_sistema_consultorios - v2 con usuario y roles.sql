@@ -75,6 +75,7 @@ CREATE TABLE franjas_horarias (
   horaInicio TIME NOT NULL,
   horaFin TIME NOT NULL,
   estaReservado BOOLEAN NOT NULL,
+  sobreturnoDisponible TINYINT(1) DEFAULT 1, -- sobreturnoDisponible para controlar un sobreturno por hora
   idAgenda INT NOT NULL,
   FOREIGN KEY (idAgenda) REFERENCES agendas(idAgenda)
 );
