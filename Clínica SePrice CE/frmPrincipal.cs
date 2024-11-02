@@ -62,6 +62,9 @@ namespace Clínica_SePrice_CE
 
             // Asocia el evento PrintPage
             printDocument.PrintPage += new PrintPageEventHandler(printDocument_PrintPage);
+
+            // Asociar el evento Enter de la pestaña de "Agendar Turnos"
+            tcMenuPrincipal.TabPages[0].Enter += new EventHandler(tcMenuPrincipal_EnterAgendarTurnos);
         }
 
         private void printDocument_PrintPage(object sender, PrintPageEventArgs e)
@@ -93,6 +96,9 @@ namespace Clínica_SePrice_CE
         private void frmPrincipal_Load(object sender, EventArgs e)
 
         {
+            // Actualizar turnos disponibles cuano se entra
+            tcMenuPrincipal.TabPages[0].Enter += new EventHandler(tcMenuPrincipal_EnterAgendarTurnos);
+
 
             lblIngreso.Text = "USUARIO: " + usuario + " " + "(" + rol + ")";
 
@@ -1584,6 +1590,14 @@ namespace Clínica_SePrice_CE
             this.Hide(); // Oculta el formulario actual (frmPrincipal)
         }
 
-       
+
+        //ACTUALIZAR PESTAÑA AGENDA
+        private void tcMenuPrincipal_EnterAgendarTurnos(object sender, EventArgs e)
+        {
+            LoadHorasDisponibles();
+        }
+
+
+
     }
 }
