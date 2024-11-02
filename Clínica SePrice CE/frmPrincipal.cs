@@ -16,7 +16,9 @@ namespace Clínica_SePrice_CE
         internal string? usuario;
 
         private void frmPrincipal_Load(object sender, EventArgs e)
+
         {
+            
             lblIngreso.Text = "USUARIO: " + usuario + " " + "(" + rol + ")";
 
             // Configurar pestañas según el rol del usuario
@@ -256,6 +258,7 @@ namespace Clínica_SePrice_CE
             if (cbProfesional.SelectedItem == null)
             {
                 cbHora.DataSource = null;
+                btnAgendarTurno.Enabled = false; // Deshabilita el botón si no hay profesional seleccionado
                 return;
             }
 
@@ -265,12 +268,12 @@ namespace Clínica_SePrice_CE
             using (MySqlConnection conn = Conexion.GetInstancia().CrearConexion())
             {
                 string query = @"
-                    SELECT fh.idFranjaHoraria, fh.horaInicio, fh.horaFin
-                    FROM agendas a
-                    INNER JOIN franjas_horarias fh ON a.idAgenda = fh.idAgenda
-                    WHERE a.idProfesionalMedico = @idProfesional
-                    AND a.fecha = @fechaSeleccionada
-                    AND fh.estaReservado = FALSE";
+            SELECT fh.idFranjaHoraria, fh.horaInicio, fh.horaFin
+            FROM agendas a
+            INNER JOIN franjas_horarias fh ON a.idAgenda = fh.idAgenda
+            WHERE a.idProfesionalMedico = @idProfesional
+            AND a.fecha = @fechaSeleccionada
+            AND fh.estaReservado = FALSE";
                 MySqlCommand cmd = new MySqlCommand(query, conn);
                 cmd.Parameters.AddWithValue("@idProfesional", idProfesional);
                 cmd.Parameters.AddWithValue("@fechaSeleccionada", fechaSeleccionada);
@@ -290,9 +293,25 @@ namespace Clínica_SePrice_CE
                         horasDisponibles.Add(idFranjaHoraria, horario);
                     }
 
-                    cbHora.DataSource = new BindingSource(horasDisponibles, null);
-                    cbHora.DisplayMember = "Value";
-                    cbHora.ValueMember = "Key";
+                    if (horasDisponibles.Count > 0)
+                    {
+                        cbHora.DataSource = new BindingSource(horasDisponibles, null);
+                        cbHora.DisplayMember = "Value";
+                        cbHora.ValueMember = "Key";
+                        btnAgendarTurno.Enabled = true; // Habilitar si hay horarios disponibles
+                    }
+                    else
+                    {
+                        // Agregar un ítem indicando que no hay horarios disponibles
+                        Dictionary<int, string> noDisponibles = new Dictionary<int, string>
+                {
+                    { -1, "No hay horarios disponibles" }
+                };
+                        cbHora.DataSource = new BindingSource(noDisponibles, null);
+                        cbHora.DisplayMember = "Value";
+                        cbHora.ValueMember = "Key";
+                        btnAgendarTurno.Enabled = false; // Deshabilitar el botón si no hay horarios
+                    }
                 }
                 catch (Exception ex)
                 {
@@ -300,6 +319,9 @@ namespace Clínica_SePrice_CE
                 }
             }
         }
+
+
+
 
         // Método para cargar métodos de reserva en cbMetodoReserva
         private void LoadMetodosReserva()
@@ -455,19 +477,17 @@ namespace Clínica_SePrice_CE
                 {
                     // Solo insertar el turno con el estado "Sobreturno" y actualizar sobreturnosPermitidos en agenda
                     insertTurno = @"
-                INSERT INTO turnos (fecha, hora, estado, metodoReserva, modalidadPago, horaAcreditacion, tiempoEspera, horaAtencion, idPaciente, idProfesionalMedico, idFranjaHoraria)
-                VALUES (@fecha, @hora, 'Sobreturno', @metodoReserva, 'Por definir', NOW(), 0, @horaAtencion, @idPaciente, @idProfesionalMedico, @idFranjaHoraria);
-                UPDATE agendas SET sobreturnosPermitidos = 0 WHERE fecha = @fecha AND idProfesionalMedico = @idProfesionalMedico;";
-                 btnAgendarTurno.Enabled = false;
-
+            INSERT INTO turnos (fecha, hora, estado, metodoReserva, modalidadPago, horaAcreditacion, tiempoEspera, horaAtencion, idPaciente, idProfesionalMedico, idFranjaHoraria)
+            VALUES (@fecha, @hora, 'Sobreturno', @metodoReserva, 'Por definir', NOW(), 0, @horaAtencion, @idPaciente, @idProfesionalMedico, @idFranjaHoraria);
+            UPDATE agendas SET sobreturnosPermitidos = 0 WHERE fecha = @fecha AND idProfesionalMedico = @idProfesionalMedico;";
                 }
                 else
                 {
                     // Insertar el turno como "Programado" y actualizar la franja horaria a reservada
                     insertTurno = @"
-                INSERT INTO turnos (fecha, hora, estado, metodoReserva, modalidadPago, horaAcreditacion, tiempoEspera, horaAtencion, idPaciente, idProfesionalMedico, idFranjaHoraria)
-                VALUES (@fecha, @hora, 'Programado', @metodoReserva, 'Por definir', NOW(), 0, @horaAtencion, @idPaciente, @idProfesionalMedico, @idFranjaHoraria);
-                UPDATE franjas_horarias SET estaReservado = TRUE WHERE idFranjaHoraria = @idFranjaHoraria;";
+            INSERT INTO turnos (fecha, hora, estado, metodoReserva, modalidadPago, horaAcreditacion, tiempoEspera, horaAtencion, idPaciente, idProfesionalMedico, idFranjaHoraria)
+            VALUES (@fecha, @hora, 'Programado', @metodoReserva, 'Por definir', NOW(), 0, @horaAtencion, @idPaciente, @idProfesionalMedico, @idFranjaHoraria);
+            UPDATE franjas_horarias SET estaReservado = TRUE WHERE idFranjaHoraria = @idFranjaHoraria;";
                 }
 
                 MySqlCommand cmd = new MySqlCommand(insertTurno, conn);
@@ -484,6 +504,17 @@ namespace Clínica_SePrice_CE
                 {
                     cmd.ExecuteNonQuery();
                     MessageBox.Show("Turno agendado correctamente.");
+
+                    // Si se ha agendado un sobreturno, desmarcar y deshabilitar ckbSobreturno y cbSobreturno
+                    if (ckbSobreturno.Checked)
+                    {
+                        ckbSobreturno.Checked = false;
+                        cbSobreturno.Enabled = false;
+                        lblHoraSobreturno.Enabled = false;
+                        lblHora.Enabled = true;
+                        cbHora.Enabled = true;
+                    }
+
                     // Actualizar los horarios disponibles
                     LoadHorasDisponibles();
                 }
@@ -493,6 +524,7 @@ namespace Clínica_SePrice_CE
                 }
             }
         }
+
 
 
 
